@@ -22,7 +22,7 @@ func TestDirFollowsTheRule(t *testing.T) {
 		{"neither set", nil, false, home + "/.opendaisugi"},
 		{"OPENDAISUGI_HOME wins", map[string]string{"OPENDAISUGI_HOME": home + "/od", "XDG_DATA_HOME": home + "/x"}, true, home + "/od"},
 		{"xdg when the dot dir is absent", map[string]string{"XDG_DATA_HOME": home + "/x"}, false, home + "/x/opendaisugi"},
-		{"an existing dot dir keeps working", map[string]string{"XDG_DATA_HOME": home + "/x"}, true, home + "/.opendaisugi"},
+		{"explicit xdg honored even when dot dir exists", map[string]string{"XDG_DATA_HOME": home + "/x"}, true, home + "/x/opendaisugi"},
 		{"empty values count as unset", map[string]string{"OPENDAISUGI_HOME": "", "XDG_DATA_HOME": ""}, false, home + "/.opendaisugi"},
 		{"paths print as pathlib prints them", map[string]string{"XDG_DATA_HOME": home + "//x/"}, false, home + "/x/opendaisugi"},
 	}
