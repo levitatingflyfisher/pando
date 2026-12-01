@@ -1,0 +1,24 @@
+<chat>
+0+64|[10-07 23:30–10-08 00:29 · user, steward, work, past +1 more] m c long entry 0: warden status and plan;  ¦ entry 8: spawn pane envelope coppice war m entry 16: sprig report worker ledger spa ¦ entry 24: envelope entry 25: ledger spaw m entry 32: worker ledger spawn pane envel ¦ c split me across messages. split me acr m <b>html</b> & "quotes" \ back	slash  ent ¦ entry 52: worker ledger spawn pane envel
+64+64|[10-08 00:30–01:33 · user, steward, work, past +1 more] m entry 60: warden entry 61: pane envelope ¦ entry 68: spawn pane envelope coppice wa m entry 76: sprig report worker ledger spa ¦ entry 84: envelope entry 85: ledger spaw m entry 92: worker ledger spawn pane envel ¦ entry 100: warden brief sprig report wor m c long entry 108: spawn status and plan; ¦ entry 116: sprig report worker ledger sp
+128+16|[10-08 01:34–01:49 · note, user, steward, work +1 more] m entry 124: envelope coppice warden brief ¦ entry 132: worker entry 133: brief sprig
+144+2|[10-08 01:50–01:51 · user, steward] entry 140: warden brief sprig report worker ledger spawn pane envelope entry 141: pane envelope coppice warden
+146+1|entry 142: worker ledger spawn pane envelope coppice warden brief sprig report worker
+147+1|entry 143: brief sprig report worker ledger spawn
+148+1|[10-08 01:54 · note] c long entry 144: envelope status and plan; envelope status an
+149+1|entry 145: ledger spawn pane envelope coppice warden brief sprig
+150+1|entry 146: sprig report worker
+151+1|entry 147: coppice warden brief sprig report worker ledger spawn pane envelope
+152+1|entry 148: spawn pane envelope coppice warden
+153+1|entry 149: report worker ledger spawn pane envelope coppice warden brief sprig report worker
+154+1|entry 150: warden brief sprig report worker ledger spawn
+155+1|entry 151: pane envelope
+156+1|entry 152: worker ledger spawn pane envelope coppice warden brief sprig
+157+1|[10-08 02:03 · past] c long entry 153: brief status and plan; brief status and plan
+158+1|entry 154: envelope coppice warden brief sprig report worker ledger spawn pane envelope
+159+1|entry 155: ledger spawn pane envelope coppice warden
+160+1|entry 156: sprig
+161+1|entry 157: coppice warden brief sprig report worker ledger spawn
+162+1|entry 158: spawn pane envelope
+163+1|entry 159: report worker ledger spawn pane envelope coppice warden brief sprig
+</chat>

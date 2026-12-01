@@ -1,0 +1,56 @@
+{"l":0,"i":0,"text":"c long entry 0: warden status and plan; warden status and plan","size":62,"h":"[10-07 23:30 · user]"}
+{"l":0,"i":1,"text":"entry 1: pane envelope coppice warden brief sprig report worker","size":63}
+{"l":1,"i":0,"text":"c long entry 0: warden status and plan; warden status and plan\nentry 1: pane envelope coppice warden brief sprig report worker","size":126,"h":"[10-07 23:30–23:31 · user, steward]"}
+{"l":0,"i":2,"text":"entry 2: worker ledger spawn","size":28}
+{"l":0,"i":3,"text":"entry 3: brief sprig report worker ledger spawn pane envelope coppice warden","size":76}
+{"l":1,"i":1,"text":"entry 2: worker ledger spawn\nentry 3: brief sprig report worker ledger spawn pane envelope coppice warden","size":105,"h":"[10-07 23:32–23:33 · work, past]"}
+{"l":2,"i":0,"text":"c long entry 0: warden status and plan; warden status and plan\nentry 1: pane envelope coppice warden brief sprig report worker\nentry 2: worker ledger spawn\nentry 3: brief sprig report worker ledger spawn pane envelope coppice warden","size":232,"h":"[10-07 23:30–23:33 · user, steward, work, past]"}
+{"l":0,"i":4,"text":"entry 4: envelope coppice warden brief sprig","size":44}
+{"l":0,"i":5,"text":"entry 5: ledger spawn pane envelope coppice warden brief sprig report worker ledger spawn","size":89}
+{"l":1,"i":2,"text":"entry 4: envelope coppice warden brief sprig\nentry 5: ledger spawn pane envelope coppice warden brief sprig report worker ledger spawn","size":134,"h":"[10-07 23:34–23:35 · note, user]"}
+{"l":0,"i":6,"text":"entry 6: sprig report worker ledger spawn pane envelope","size":55}
+{"l":0,"i":7,"text":"entry 7: coppice warden","size":23}
+{"l":1,"i":3,"text":"entry 6: sprig report worker ledger spawn pane envelope\nentry 7: coppice warden","size":79,"h":"[10-07 23:36–23:37 · steward, work]"}
+{"l":2,"i":1,"text":"entry 4: envelope coppice warden brief sprig\nentry 5: ledger spawn pane envelope coppice warden brief sprig report worker ledger spawn\nentry 6: sprig report worker ledger spawn pane envelope\nentry 7: coppice warden","size":214,"h":"[10-07 23:34–23:37 · note, user, steward, work]"}
+{"l":3,"i":0,"text":"c long entry 0: warden status and plan; warden status and plan\nentry 1: pane envelope coppice warden brief sprig report worker\nentry 2: worker ledger spawn\nentry 3: brief sprig report worker ledger spawn pane envelope coppice warden\nentry 4: envelope coppice warden brief sprig\nentry 5: ledger spawn pane envelope coppice warden brief sprig report worker ledger spawn\nentry 6: sprig report worker ledger spawn pane envelope\nentry 7: coppice warden","size":447,"h":"[10-07 23:30–23:37 · user, steward, work, past +1 more]"}
+{"l":0,"i":8,"text":"entry 8: spawn pane envelope coppice warden brief sprig report worker","size":69}
+{"l":0,"i":9,"text":"c long entry 9: report status and plan; report status and plan","size":62,"h":"[10-07 23:39 · note]"}
+{"l":1,"i":4,"text":"entry 8: spawn pane envelope coppice warden brief sprig report worker\nc long entry 9: report status and plan; report status and plan","size":132,"h":"[10-07 23:38–23:39 · past, note]"}
+{"l":0,"i":10,"text":"entry 10: warden brief sprig report worker ledger spawn pane envelope coppice warden","size":84}
+{"l":0,"i":11,"text":"entry 11: pane envelope coppice warden brief sprig","size":50}
+{"l":1,"i":5,"text":"entry 10: warden brief sprig report worker ledger spawn pane envelope coppice warden\nentry 11: pane envelope coppice warden brief sprig","size":135,"h":"[10-07 23:40–23:41 · user, steward]"}
+{"l":2,"i":2,"text":"entry 8: spawn pane envelope coppice warden brief sprig report worker\nc long entry 9: report status and plan; report status and plan\nentry 10: warden brief sprig report worker ledger spawn pane envelope coppice warden\nentry 11: pane envelope coppice warden brief sprig","size":268,"h":"[10-07 23:38–23:41 · past, note, user, steward]"}
+{"l":0,"i":12,"text":"entry 12: worker","size":16}
+{"l":0,"i":13,"text":"entry 13: brief sprig report worker ledger spawn pane envelope","size":62}
+{"l":1,"i":6,"text":"entry 12: worker\nentry 13: brief sprig report worker ledger spawn pane envelope","size":79,"h":"[10-07 23:42–23:43 · work, past]"}
+{"l":0,"i":14,"text":"entry 14: envelope coppice warden","size":33}
+{"l":0,"i":15,"text":"entry 15: ledger spawn pane envelope coppice warden brief sprig report worker","size":77}
+{"l":1,"i":7,"text":"entry 14: envelope coppice warden\nentry 15: ledger spawn pane envelope coppice warden brief sprig report worker","size":111,"h":"[10-07 23:44–23:45 · note, user]"}
+{"l":2,"i":3,"text":"entry 12: worker\nentry 13: brief sprig report worker ledger spawn pane envelope\nentry 14: envelope coppice warden\nentry 15: ledger spawn pane envelope coppice warden brief sprig report worker","size":191,"h":"[10-07 23:42–23:45 · work, past, note, user]"}
+{"l":3,"i":1,"text":"entry 8: spawn pane envelope coppice warden brief sprig report worker\nc long entry 9: report status and plan; report status and plan\nentry 10: warden brief sprig report worker ledger spawn pane envelope coppice warden\nentry 11: pane envelope coppice warden brief sprig\nentry 12: worker\nentry 13: brief sprig report worker ledger spawn pane envelope\nentry 14: envelope coppice warden\nentry 15: ledger spawn pane envelope coppice warden brief sprig report worker","size":460,"h":"[10-07 23:38–23:45 · past, note, user, steward +1 more]"}
+{"l":4,"i":0,"text":"m c long entry 0: warden status and plan;  | entry 8: spawn pane envelope coppice war","size":85,"h":"[10-07 23:30–23:45 · user, steward, work, past +1 more]"}
+{"l":0,"i":16,"text":"entry 16: sprig report worker ledger spawn","size":42}
+{"l":0,"i":17,"text":"entry 17: coppice warden brief sprig report worker ledger spawn pane envelope coppice warden","size":92}
+{"l":1,"i":8,"text":"entry 16: sprig report worker ledger spawn\nentry 17: coppice warden brief sprig report worker ledger spawn pane envelope coppice warden","size":135,"h":"[10-07 23:46–23:47 · steward, work]"}
+{"l":0,"i":18,"text":"c long entry 18: spawn status and plan; spawn status and plan;","size":62,"h":"[10-07 23:48 · past]"}
+{"l":0,"i":19,"text":"entry 19: report worker","size":23}
+{"l":1,"i":9,"text":"c long entry 18: spawn status and plan; spawn status and plan;\nentry 19: report worker","size":86,"h":"[10-07 23:48–23:49 · past, note]"}
+{"l":2,"i":4,"text":"entry 16: sprig report worker ledger spawn\nentry 17: coppice warden brief sprig report worker ledger spawn pane envelope coppice warden\nc long entry 18: spawn status and plan; spawn status and plan;\nentry 19: report worker","size":222,"h":"[10-07 23:46–23:49 · steward, work, past, note]"}
+{"l":0,"i":20,"text":"entry 20: warden brief sprig report worker ledger spawn pane envelope","size":69}
+{"l":0,"i":21,"text":"entry 21: pane envelope coppice warden","size":38}
+{"l":1,"i":10,"text":"entry 20: warden brief sprig report worker ledger spawn pane envelope\nentry 21: pane envelope coppice warden","size":108,"h":"[10-07 23:50–23:51 · user, steward]"}
+{"l":0,"i":22,"text":"entry 22: worker ledger spawn pane envelope coppice warden brief sprig report worker","size":84}
+{"l":0,"i":23,"text":"entry 23: brief sprig report worker ledger spawn","size":48}
+{"l":1,"i":11,"text":"entry 22: worker ledger spawn pane envelope coppice warden brief sprig report worker\nentry 23: brief sprig report worker ledger spawn","size":133,"h":"[10-07 23:52–23:53 · work, past]"}
+{"l":2,"i":5,"text":"entry 20: warden brief sprig report worker ledger spawn pane envelope\nentry 21: pane envelope coppice warden\nentry 22: worker ledger spawn pane envelope coppice warden brief sprig report worker\nentry 23: brief sprig report worker ledger spawn","size":242,"h":"[10-07 23:50–23:53 · user, steward, work, past]"}
+{"l":3,"i":2,"text":"entry 16: sprig report worker ledger spawn\nentry 17: coppice warden brief sprig report worker ledger spawn pane envelope coppice warden\nc long entry 18: spawn status and plan; spawn status and plan;\nentry 19: report worker\nentry 20: warden brief sprig report worker ledger spawn pane envelope\nentry 21: pane envelope coppice warden\nentry 22: worker ledger spawn pane envelope coppice warden brief sprig report worker\nentry 23: brief sprig report worker ledger spawn","size":465,"h":"[10-07 23:46–23:53 · steward, work, past, note +1 more]"}
+{"l":0,"i":24,"text":"entry 24: envelope","size":18}
+{"l":0,"i":25,"text":"entry 25: ledger spawn pane envelope coppice warden brief sprig","size":63}
+{"l":1,"i":12,"text":"entry 24: envelope\nentry 25: ledger spawn pane envelope coppice warden brief sprig","size":82,"h":"[10-07 23:54–23:55 · note, user]"}
+{"l":0,"i":26,"text":"entry 26: sprig report worker","size":29}
+{"l":0,"i":27,"text":"c long entry 27: coppice status and plan; coppice status and p","size":62,"h":"[10-07 23:57 · work]"}
+{"l":1,"i":13,"text":"entry 26: sprig report worker\nc long entry 27: coppice status and plan; coppice status and p","size":92,"h":"[10-07 23:56–23:57 · steward, work]"}
+{"l":2,"i":6,"text":"entry 24: envelope\nentry 25: ledger spawn pane envelope coppice warden brief sprig\nentry 26: sprig report worker\nc long entry 27: coppice status and plan; coppice status and p","size":175,"h":"[10-07 23:54–23:57 · note, user, steward, work]"}
+{"l":0,"i":28,"text":"entry 28: spawn pane envelope coppice warden","size":44}
+{"l":0,"i":29,"text":"entry 29: report worker ledger spawn pane envelope coppice warden brief sprig report worker","size":91}
+{"l":1,"i":14,"text":"entry 28: spawn pane envelope coppice warden\nentry 29: report worker ledger spawn pane envelope coppice warden brief sprig report worker","size":136,"h":"[10-07 23:58–23:59 · past, note]"}

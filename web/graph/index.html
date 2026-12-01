@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pando Memory Graph | Reversible Recollection Explorer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div>
+          <h1>Pando Memory Graph</h1>
+          <p class="brand-sub" id="store-meta">Reversible hierarchical memory + Obsidian vault graph</p>
+        </div>
+      </div>
+
+      <div class="search-wrap">
+        <input id="search-input" type="search" placeholder="Search summaries, verbatim text, #tags, [[wikilinks]], or IDs (e.g. 0+4)..." autocomplete="off">
+        <span class="search-count" id="search-count"></span>
+      </div>
+
+      <div class="top-actions">
+        <button id="btn-fit" class="btn" title="Fit visible graph to screen">Fit View</button>
+        <button id="btn-reheat" class="btn" title="Re-run physics layout">Reheat</button>
+        <button id="btn-pause" class="btn" title="Pause or resume physics simulation">Pause</button>
+        <button id="btn-theme" class="btn btn-accent" title="Toggle Obsidian Dark and Warm Parchment theme">Warm Parchment</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="panel panel-left" id="controls-panel">
+        <section class="panel-section">
+          <h2>Node Types</h2>
+          <div class="filter-list" id="type-filters">
+            <label class="filter-chip" data-type="branch">
+              <input type="checkbox" value="branch" checked>
+              <span class="dot dot-branch"></span>
+              <span class="fname">Branch Root</span>
+              <span class="fcount" id="count-branch">0</span>
+            </label>
+            <label class="filter-chip" data-type="summary">
+              <input type="checkbox" value="summary" checked>
+              <span class="dot dot-summary"></span>
+              <span class="fname">Summary Layer</span>
+              <span class="fcount" id="count-summary">0</span>
+            </label>
+            <label class="filter-chip" data-type="leaf">
+              <input type="checkbox" value="leaf" checked>
+              <span class="dot dot-leaf"></span>
+              <span class="fname">Verbatim Leaf</span>
+              <span class="fcount" id="count-leaf">0</span>
+            </label>
+            <label class="filter-chip" data-type="obsidian">
+              <input type="checkbox" value="obsidian" checked>
+              <span class="dot dot-obsidian"></span>
+              <span class="fname">Obsidian Note</span>
+              <span class="fcount" id="count-obsidian">0</span>
+            </label>
+            <label class="filter-chip" data-type="entity">
+              <input type="checkbox" value="entity" checked>
+              <span class="dot dot-entity"></span>
+              <span class="fname">Entity / Tag</span>
+              <span class="fcount" id="count-entity">0</span>
+            </label>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <h2>Branch Scope</h2>
+          <select id="branch-select" class="select-input">
+            <option value="all">All branches</option>
+          </select>
+        </section>
+
+        <section class="panel-section">
+          <div class="slider-head">
+            <h2>Summary Depth</h2>
+            <span class="slider-val" id="depth-value">Full tree</span>
+          </div>
+          <input id="depth-slider" type="range" min="0" max="4" step="1" value="0">
+          <p class="hint">Slide right to collapse verbatim leaves into coarser summary layers; click any summary to unfold its exact source.</p>
+        </section>
+
+        <section class="panel-section">
+          <div class="slider-head">
+            <h2>Time Range</h2>
+            <span class="slider-val" id="time-value">All dates</span>
+          </div>
+          <input id="time-slider" type="range" min="0" max="100" step="1" value="100">
+          <div class="time-bounds">
+            <span id="time-min">-</span>
+            <span id="time-max">-</span>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <h2>Edge Legend</h2>
+          <ul class="legend-list">
+            <li><span class="line-sample line-branch"></span> Branch tree root</li>
+            <li><span class="line-sample line-summarizes"></span> Summarizes children</li>
+            <li><span class="line-sample line-unfolds"></span> Unfolds to verbatim leaf</li>
+            <li><span class="line-sample line-wikilink"></span> Obsidian [[wikilink]]</li>
+            <li><span class="line-sample line-tagged"></span> #tag / entity mention</li>
+          </ul>
+        </section>
+
+        <section class="panel-section stats-box">
+          <h2>Visible Graph</h2>
+          <div class="stats-grid">
+            <div><strong id="stat-nodes">0</strong><span>Nodes</span></div>
+            <div><strong id="stat-edges">0</strong><span>Edges</span></div>
+            <div><strong id="stat-summaries">0</strong><span>Summaries</span></div>
+            <div><strong id="stat-unfoldable">0</strong><span>Verbatim</span></div>
+          </div>
+        </section>
+      </aside>
+
+      <main class="canvas-stage">
+        <canvas id="graph-canvas"></canvas>
+        <div class="canvas-overlay-tl">
+          <div class="pill" id="hover-pill" hidden></div>
+        </div>
+        <div class="canvas-overlay-bl">
+          <button id="btn-zoom-in" class="icon-btn" title="Zoom in">+</button>
+          <button id="btn-zoom-out" class="icon-btn" title="Zoom out">-</button>
+          <button id="btn-reset-filters" class="icon-btn icon-btn-wide" title="Reset filters and selection">Reset</button>
+        </div>
+        <div class="canvas-tip">
+          Drag nodes to pin, scroll to zoom, hover to highlight neighbors, click any summary node to unfold verbatim messages.
+        </div>
+      </main>
+
+      <aside class="panel panel-right" id="inspector-panel">
+        <div id="inspector-empty" class="inspector-empty">
+          <div class="empty-orb"></div>
+          <h3>Reversible Recollection</h3>
+          <p>Select any <strong>Summary Layer</strong> node on the graph to unfold its exact verbatim messages, or click an <strong>Obsidian Note</strong> to inspect its <code>[[wikilinks]]</code> and exported Markdown.</p>
+          <div class="quick-picks" id="quick-picks"></div>
+        </div>
+
+        <div id="inspector-content" class="inspector-content" hidden>
+          <div class="inspector-head">
+            <div class="badge-row">
+              <span class="type-badge" id="ins-type">summary</span>
+              <span class="meta-pill" id="ins-pando-id">0+4</span>
+              <span class="meta-pill" id="ins-branch">root</span>
+              <span class="meta-pill" id="ins-mode">chat</span>
+              <span class="meta-pill view-pill" id="ins-view" hidden>In Active View</span>
+            </div>
+            <h2 class="ins-title" id="ins-title">Node Title</h2>
+            <p class="ins-date" id="ins-date"></p>
+            <div class="ins-actions">
+              <button id="tab-unfold" class="tab-btn active">Reversible Unfold</button>
+              <button id="tab-markdown" class="tab-btn">Obsidian .md</button>
+              <button id="btn-focus-node" class="btn btn-sm" title="Center camera on this node">Focus</button>
+            </div>
+          </div>
+
+          <div id="pane-unfold" class="inspector-body">
+            <div id="ins-header-box" class="header-box" hidden></div>
+            <div id="ins-summary-box" class="summary-box"></div>
+            <div id="ins-tags-row" class="tag-row" hidden></div>
+            <div id="ins-children-section" class="sub-section" hidden>
+              <h3>Direct Children</h3>
+              <div id="ins-children-list" class="link-pills"></div>
+            </div>
+            <div id="ins-unfold-section" class="sub-section" hidden>
+              <div class="unfold-head">
+                <h3 id="ins-unfold-title">Unfolded Verbatim Recollections</h3>
+                <span class="subtle-note">Lossless source log</span>
+              </div>
+              <div id="ins-messages-list" class="messages-list"></div>
+            </div>
+            <div id="ins-verbatim-section" class="sub-section" hidden>
+              <h3>Verbatim Content</h3>
+              <div id="ins-verbatim-body" class="verbatim-card"></div>
+            </div>
+            <div id="ins-neighbors-section" class="sub-section" hidden>
+              <h3>Connected Nodes</h3>
+              <div id="ins-neighbors-list" class="link-pills"></div>
+            </div>
+          </div>
+
+          <div id="pane-markdown" class="inspector-body" hidden>
+            <div class="md-toolbar">
+              <span class="subtle-note" id="md-filename">Exported Obsidian Markdown</span>
+              <button id="btn-copy-md" class="btn btn-sm">Copy .md</button>
+            </div>
+            <pre class="md-code" id="ins-markdown-code"></pre>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

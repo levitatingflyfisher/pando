@@ -1,0 +1,1732 @@
+{
+  "version": "1.0",
+  "store": "pando-demo",
+  "mode": "chat",
+  "generated": "2026-11-22T15:50:00Z",
+  "stats": {
+    "branches": 3,
+    "summary_nodes": 14,
+    "verbatim_leaves": 12,
+    "obsidian_notes": 6,
+    "entities": 23,
+    "edges": 83
+  },
+  "branches": [
+    "root",
+    "obsidian-vault",
+    "systems-lab"
+  ],
+  "nodes": [
+    {
+      "id": "branch:root",
+      "label": "pando-demo (root)",
+      "title": "pando-demo (root)",
+      "type": "branch",
+      "branch": "root",
+      "mode": "chat",
+      "level": -1,
+      "date": "2026-11-22T15:50:00Z",
+      "summary": "[11-16 09:15–11-22 15:50 · user, steward · a1b2c3d4 board-0201 board-0244 9f8e7d6c] End-to-end standalone Pando milestone: OptMem-lineage reversible tree, deterministic heade",
+      "markdown": "---\npando_id: \"branch:root\"\nkind: branch\nbranch: \"root\"\nmode: \"chat\"\ndate: \"2026-11-22\"\nmessages: 8\nreversible: true\n---\n\n# pando-demo (root)\n\n[11-16 09:15–11-22 15:50 · user, steward · a1b2c3d4 board-0201 board-0244 9f8e7d6c] End-to-end standalone Pando milestone: OptMem-lineage reversible tree, deterministic heade\n\n## Root Nodes\n- [[root-0+8]]\n"
+    },
+    {
+      "id": "leaf:root:0",
+      "label": "msg #0",
+      "title": "root message #0 (user)",
+      "type": "leaf",
+      "branch": "root",
+      "mode": "chat",
+      "level": 0,
+      "date": "2026-11-16T09:15:00Z",
+      "span": "0..0",
+      "pando_id": "0+1",
+      "summary": "[11-16 09:15 · user] Starting the standalone Pando repository. Let us preserve Victor Taelin's [[OptMem Lineage",
+      "verbatim": "Starting the standalone Pando repository. Let us preserve Victor Taelin's [[OptMem Lineage]] invariant: every original message stays verbatim in append-only JSONL logs under main/ so nothing is ever lost during compression. #reversible-memory #architecture",
+      "markdown": "---\npando_id: \"0+1\"\nbranch: \"root\"\nkind: \"user\"\ndate: \"2026-11-16T09:15:00Z\"\nparent: \"0+2\"\nreversible: true\ncontent_hash: \"90ffb468a3b6bb0e89b54f5c\"\ntags: [reversible-memory, architecture]\n---\n\n# root message #0 (user)\n\nStarting the standalone Pando repository. Let us preserve Victor Taelin's [[OptMem Lineage]] invariant: every original message stays verbatim in append-only JSONL logs under main/ so nothing is ever lost during compression. #reversible-memory #architecture\n\n---\nParent summary: [[root-0+2]]\n",
+      "tags": [
+        "reversible-memory",
+        "architecture"
+      ],
+      "wikilinks": [
+        "OptMem Lineage"
+      ]
+    },
+    {
+      "id": "leaf:root:1",
+      "label": "msg #1",
+      "title": "root message #1 (steward)",
+      "type": "leaf",
+      "branch": "root",
+      "mode": "chat",
+      "level": 0,
+      "date": "2026-11-16T14:40:00Z",
+      "span": "1..1",
+      "pando_id": "1+1",
+      "summary": "[11-16 14:40 · steward · a1b2c3d4 board-0201] Agreed. Implemented zero-model lexical recall using 4096-dimension BLAKE2b signed feature ",
+      "verbatim": "Agreed. Implemented zero-model lexical recall using 4096-dimension BLAKE2b signed feature hashing in commit a1b2c3d4 for board-0201. Recall scans both summary frontiers and raw leaves with zero network calls. #lexical-search #local-first",
+      "markdown": "---\npando_id: \"1+1\"\nbranch: \"root\"\nkind: \"steward\"\ndate: \"2026-11-16T14:40:00Z\"\nparent: \"0+2\"\nreversible: true\ncontent_hash: \"01bca6c9b088fb88a82f832d\"\ntags: [lexical-search, local-first]\n---\n\n# root message #1 (steward)\n\nAgreed. Implemented zero-model lexical recall using 4096-dimension BLAKE2b signed feature hashing in commit a1b2c3d4 for board-0201. Recall scans both summary frontiers and raw leaves with zero network calls. #lexical-search #local-first\n\n---\nParent summary: [[root-0+2]]\n",
+      "tags": [
+        "lexical-search",
+        "local-first"
+      ]
+    },
+    {
+      "id": "leaf:root:2",
+      "label": "msg #2",
+      "title": "root message #2 (user)",
+      "type": "leaf",
+      "branch": "root",
+      "mode": "chat",
+      "level": 0,
+      "date": "2026-11-17T11:05:00Z",
+      "span": "2..2",
+      "pando_id": "2+1",
+      "summary": "[11-17 11:05 · user] How should we keep the active context window bounded as conversations grow past thousands ",
+      "verbatim": "How should we keep the active context window bounded as conversations grow past thousands of turns without dropping recent precision? Check [[Bounded View Sawtooth]]. #context-budget",
+      "markdown": "---\npando_id: \"2+1\"\nbranch: \"root\"\nkind: \"user\"\ndate: \"2026-11-17T11:05:00Z\"\nparent: \"2+2\"\nreversible: true\ncontent_hash: \"8a5b741ecb0390a8f4c95b5c\"\ntags: [context-budget]\n---\n\n# root message #2 (user)\n\nHow should we keep the active context window bounded as conversations grow past thousands of turns without dropping recent precision? Check [[Bounded View Sawtooth]]. #context-budget\n\n---\nParent summary: [[root-2+2]]\n",
+      "tags": [
+        "context-budget"
+      ],
+      "wikilinks": [
+        "Bounded View Sawtooth"
+      ]
+    },
+    {
+      "id": "leaf:root:3",
+      "label": "msg #3",
+      "title": "root message #3 (steward)",
+      "type": "leaf",
+      "branch": "root",
+      "mode": "chat",
+      "level": 0,
+      "date": "2026-11-17T16:20:00Z",
+      "span": "3..3",
+      "pando_id": "3+1",
+      "summary": "[11-17 16:20 · steward] The sawtooth planner merges the most-due sibling pairs whenever view.json exceeds 128 KiB ",
+      "verbatim": "The sawtooth planner merges the most-due sibling pairs whenever view.json exceeds 128 KiB down to 64 KiB, while rule-generated headers carry UTC spans, speakers, commits, and dates outside the 512-byte summary cap. #sawtooth #reversible-memory",
+      "markdown": "---\npando_id: \"3+1\"\nbranch: \"root\"\nkind: \"steward\"\ndate: \"2026-11-17T16:20:00Z\"\nparent: \"2+2\"\nreversible: true\ncontent_hash: \"6e2e8fcd98e56318cc935d67\"\ntags: [sawtooth, reversible-memory]\n---\n\n# root message #3 (steward)\n\nThe sawtooth planner merges the most-due sibling pairs whenever view.json exceeds 128 KiB down to 64 KiB, while rule-generated headers carry UTC spans, speakers, commits, and dates outside the 512-byte summary cap. #sawtooth #reversible-memory\n\n---\nParent summary: [[root-2+2]]\n",
+      "tags": [
+        "sawtooth",
+        "reversible-memory"
+      ]
+    },
+    {
+      "id": "leaf:root:4",
+      "label": "msg #4",
+      "title": "root message #4 (user)",
+      "type": "leaf",
+      "branch": "root",
+      "mode": "chat",
+      "level": 0,
+      "date": "2026-11-19T10:30:00Z",
+      "span": "4..4",
+      "pando_id": "4+1",
+      "summary": "[11-19 10:30 · user] We also want Pando to index dated essays, technical notes, and Obsidian vaults cleanly. Le",
+      "verbatim": "We also want Pando to index dated essays, technical notes, and Obsidian vaults cleanly. Let us keep mode: chat distinct from mode: corpus so written corpora keep theses and named distinctions intact. #corpus-mode",
+      "markdown": "---\npando_id: \"4+1\"\nbranch: \"root\"\nkind: \"user\"\ndate: \"2026-11-19T10:30:00Z\"\nparent: \"4+2\"\nreversible: true\ncontent_hash: \"9f7a143fe9ced7546a6a23f3\"\ntags: [corpus-mode]\n---\n\n# root message #4 (user)\n\nWe also want Pando to index dated essays, technical notes, and Obsidian vaults cleanly. Let us keep mode: chat distinct from mode: corpus so written corpora keep theses and named distinctions intact. #corpus-mode\n\n---\nParent summary: [[root-4+2]]\n",
+      "tags": [
+        "corpus-mode"
+      ]
+    },
+    {
+      "id": "leaf:root:5",
+      "label": "msg #5",
+      "title": "root message #5 (steward)",
+      "type": "leaf",
+      "branch": "root",
+      "mode": "chat",
+      "level": 0,
+      "date": "2026-11-19T18:10:00Z",
+      "span": "5..5",
+      "pando_id": "5+1",
+      "summary": "[11-19 18:10 · steward · board-0244] Merged SubStore-sharded worker pools (--workers N) and --trial-stratified N for board-0244",
+      "verbatim": "Merged SubStore-sharded worker pools (--workers N) and --trial-stratified N for board-0244. Independent branches now tend concurrently while each store maintains strict sequential binary tree order. #parallel-tend #corpus-mode",
+      "markdown": "---\npando_id: \"5+1\"\nbranch: \"root\"\nkind: \"steward\"\ndate: \"2026-11-19T18:10:00Z\"\nparent: \"4+2\"\nreversible: true\ncontent_hash: \"b4dfc64df60abe36708d0a37\"\ntags: [parallel-tend, corpus-mode]\n---\n\n# root message #5 (steward)\n\nMerged SubStore-sharded worker pools (--workers N) and --trial-stratified N for board-0244. Independent branches now tend concurrently while each store maintains strict sequential binary tree order. #parallel-tend #corpus-mode\n\n---\nParent summary: [[root-4+2]]\n",
+      "tags": [
+        "parallel-tend",
+        "corpus-mode"
+      ]
+    },
+    {
+      "id": "leaf:root:6",
+      "label": "msg #6",
+      "title": "root message #6 (user)",
+      "type": "leaf",
+      "branch": "root",
+      "mode": "chat",
+      "level": 0,
+      "date": "2026-11-21T13:25:00Z",
+      "span": "6..6",
+      "pando_id": "6+1",
+      "summary": "[11-21 13:25 · user] Next milestone: bidirectional [[Obsidian Vault Sync]] with YAML frontmatter and [[wikilink",
+      "verbatim": "Next milestone: bidirectional [[Obsidian Vault Sync]] with YAML frontmatter and [[wikilinks]], plus a vendor-neutral [[MCP Memory Bridge]] so external memory graphs interoperate cleanly. #obsidian #interoperability",
+      "markdown": "---\npando_id: \"6+1\"\nbranch: \"root\"\nkind: \"user\"\ndate: \"2026-11-21T13:25:00Z\"\nparent: \"6+2\"\nreversible: true\ncontent_hash: \"5c73d83ae87dca48ddf0b393\"\ntags: [obsidian, interoperability]\n---\n\n# root message #6 (user)\n\nNext milestone: bidirectional [[Obsidian Vault Sync]] with YAML frontmatter and [[wikilinks]], plus a vendor-neutral [[MCP Memory Bridge]] so external memory graphs interoperate cleanly. #obsidian #interoperability\n\n---\nParent summary: [[root-6+2]]\n",
+      "tags": [
+        "obsidian",
+        "interoperability"
+      ],
+      "wikilinks": [
+        "Obsidian Vault Sync",
+        "wikilinks",
+        "MCP Memory Bridge"
+      ]
+    },
+    {
+      "id": "leaf:root:7",
+      "label": "msg #7",
+      "title": "root message #7 (steward)",
+      "type": "leaf",
+      "branch": "root",
+      "mode": "chat",
+      "level": 0,
+      "date": "2026-11-22T15:50:00Z",
+      "span": "7..7",
+      "pando_id": "7+1",
+      "summary": "[11-22 15:50 · steward · 9f8e7d6c] Completed ObsidianVaultConnector, JSONLMemoryConnector, and stdio MCPMemoryBridge in commi",
+      "verbatim": "Completed ObsidianVaultConnector, JSONLMemoryConnector, and stdio MCPMemoryBridge in commit 9f8e7d6c. Exported the interactive force-directed memory graph UI with zero external CDNs. #obsidian #graph-ui",
+      "markdown": "---\npando_id: \"7+1\"\nbranch: \"root\"\nkind: \"steward\"\ndate: \"2026-11-22T15:50:00Z\"\nparent: \"6+2\"\nreversible: true\ncontent_hash: \"7dba5919f9001482ad29f855\"\ntags: [obsidian, graph-ui]\n---\n\n# root message #7 (steward)\n\nCompleted ObsidianVaultConnector, JSONLMemoryConnector, and stdio MCPMemoryBridge in commit 9f8e7d6c. Exported the interactive force-directed memory graph UI with zero external CDNs. #obsidian #graph-ui\n\n---\nParent summary: [[root-6+2]]\n",
+      "tags": [
+        "obsidian",
+        "graph-ui"
+      ]
+    },
+    {
+      "id": "node:root:0+2",
+      "label": "L1 0+2",
+      "title": "root summary 0+2 (level 1, 2 messages)",
+      "type": "summary",
+      "branch": "root",
+      "mode": "chat",
+      "level": 1,
+      "date": "2026-11-16T14:40:00Z",
+      "span": "0..1",
+      "pando_id": "0+2",
+      "header": "[11-16 09:15–14:40 · user, steward · a1b2c3d4 board-0201]",
+      "summary": "OptMem and binary summary trees guarantee logarithmic zoom from coarse eras to exact verba",
+      "markdown": "---\npando_id: \"0+2\"\nbranch: \"root\"\nkind: summary\nlevel: 1\ndate: \"2026-11-16\"\nspan: \"0..1\"\nparent: \"0+4\"\nreversible: true\nmode: \"chat\"\n---\n\n# Summary 0+2 (root)\n\n\u003e Header: `[11-16 09:15–14:40 · user, steward · a1b2c3d4 board-0201]`\n\nOptMem and binary summary trees guarantee logarithmic zoom from coarse eras to exact verba\n\n## Children\n- [[root-msg-0000]]\n- [[root-msg-0001]]\n\nParent: [[root-0+4]]\n",
+      "children": [
+        "leaf:root:0",
+        "leaf:root:1"
+      ],
+      "messages": [
+        {
+          "id": 0,
+          "node_id": "leaf:root:0",
+          "kind": "user",
+          "date": "2026-11-16T09:15:00Z",
+          "text": "Starting the standalone Pando repository. Let us preserve Victor Taelin's [[OptMem Lineage]] invariant: every original message stays verbatim in append-only JSONL logs under main/ so nothing is ever lost during compression. #reversible-memory #architecture"
+        },
+        {
+          "id": 1,
+          "node_id": "leaf:root:1",
+          "kind": "steward",
+          "date": "2026-11-16T14:40:00Z",
+          "text": "Agreed. Implemented zero-model lexical recall using 4096-dimension BLAKE2b signed feature hashing in commit a1b2c3d4 for board-0201. Recall scans both summary frontiers and raw leaves with zero network calls. #lexical-search #local-first"
+        }
+      ]
+    },
+    {
+      "id": "node:root:2+2",
+      "label": "L1 2+2",
+      "title": "root summary 2+2 (level 1, 2 messages)",
+      "type": "summary",
+      "branch": "root",
+      "mode": "chat",
+      "level": 1,
+      "date": "2026-11-17T16:20:00Z",
+      "span": "2..3",
+      "pando_id": "2+2",
+      "header": "[11-17 11:05–16:20 · user, steward]",
+      "summary": "Engineered the 64-128 KiB sawtooth view frontier with deterministic rule headers outside t",
+      "markdown": "---\npando_id: \"2+2\"\nbranch: \"root\"\nkind: summary\nlevel: 1\ndate: \"2026-11-17\"\nspan: \"2..3\"\nparent: \"0+4\"\nreversible: true\nmode: \"chat\"\n---\n\n# Summary 2+2 (root)\n\n\u003e Header: `[11-17 11:05–16:20 · user, steward]`\n\nEngineered the 64-128 KiB sawtooth view frontier with deterministic rule headers outside t\n\n## Children\n- [[root-msg-0002]]\n- [[root-msg-0003]]\n\nParent: [[root-0+4]]\n",
+      "children": [
+        "leaf:root:2",
+        "leaf:root:3"
+      ],
+      "messages": [
+        {
+          "id": 2,
+          "node_id": "leaf:root:2",
+          "kind": "user",
+          "date": "2026-11-17T11:05:00Z",
+          "text": "How should we keep the active context window bounded as conversations grow past thousands of turns without dropping recent precision? Check [[Bounded View Sawtooth]]. #context-budget"
+        },
+        {
+          "id": 3,
+          "node_id": "leaf:root:3",
+          "kind": "steward",
+          "date": "2026-11-17T16:20:00Z",
+          "text": "The sawtooth planner merges the most-due sibling pairs whenever view.json exceeds 128 KiB down to 64 KiB, while rule-generated headers carry UTC spans, speakers, commits, and dates outside the 512-byte summary cap. #sawtooth #reversible-memory"
+        }
+      ]
+    },
+    {
+      "id": "node:root:4+2",
+      "label": "L1 4+2",
+      "title": "root summary 4+2 (level 1, 2 messages)",
+      "type": "summary",
+      "branch": "root",
+      "mode": "chat",
+      "level": 1,
+      "date": "2026-11-19T18:10:00Z",
+      "span": "4..5",
+      "pando_id": "4+2",
+      "header": "[11-19 10:30–18:10 · user, steward · board-0244]",
+      "summary": "Separated chat and corpus store modes and added SubStore-sharded worker pools (--workers N",
+      "markdown": "---\npando_id: \"4+2\"\nbranch: \"root\"\nkind: summary\nlevel: 1\ndate: \"2026-11-19\"\nspan: \"4..5\"\nparent: \"4+4\"\nreversible: true\nmode: \"chat\"\n---\n\n# Summary 4+2 (root)\n\n\u003e Header: `[11-19 10:30–18:10 · user, steward · board-0244]`\n\nSeparated chat and corpus store modes and added SubStore-sharded worker pools (--workers N\n\n## Children\n- [[root-msg-0004]]\n- [[root-msg-0005]]\n\nParent: [[root-4+4]]\n",
+      "children": [
+        "leaf:root:4",
+        "leaf:root:5"
+      ],
+      "messages": [
+        {
+          "id": 4,
+          "node_id": "leaf:root:4",
+          "kind": "user",
+          "date": "2026-11-19T10:30:00Z",
+          "text": "We also want Pando to index dated essays, technical notes, and Obsidian vaults cleanly. Let us keep mode: chat distinct from mode: corpus so written corpora keep theses and named distinctions intact. #corpus-mode"
+        },
+        {
+          "id": 5,
+          "node_id": "leaf:root:5",
+          "kind": "steward",
+          "date": "2026-11-19T18:10:00Z",
+          "text": "Merged SubStore-sharded worker pools (--workers N) and --trial-stratified N for board-0244. Independent branches now tend concurrently while each store maintains strict sequential binary tree order. #parallel-tend #corpus-mode"
+        }
+      ]
+    },
+    {
+      "id": "node:root:6+2",
+      "label": "L1 6+2",
+      "title": "root summary 6+2 (level 1, 2 messages)",
+      "type": "summary",
+      "branch": "root",
+      "mode": "chat",
+      "level": 1,
+      "date": "2026-11-22T15:50:00Z",
+      "span": "6..7",
+      "pando_id": "6+2",
+      "header": "[11-21 13:25–11-22 15:50 · user, steward · 9f8e7d6c]",
+      "summary": "Shipped bidirectional Obsidian vault sync with YAML frontmatter/wikilinks and the zero-CDN",
+      "markdown": "---\npando_id: \"6+2\"\nbranch: \"root\"\nkind: summary\nlevel: 1\ndate: \"2026-11-22\"\nspan: \"6..7\"\nparent: \"4+4\"\nreversible: true\nmode: \"chat\"\n---\n\n# Summary 6+2 (root)\n\n\u003e Header: `[11-21 13:25–11-22 15:50 · user, steward · 9f8e7d6c]`\n\nShipped bidirectional Obsidian vault sync with YAML frontmatter/wikilinks and the zero-CDN\n\n## Children\n- [[root-msg-0006]]\n- [[root-msg-0007]]\n\nParent: [[root-4+4]]\n",
+      "children": [
+        "leaf:root:6",
+        "leaf:root:7"
+      ],
+      "messages": [
+        {
+          "id": 6,
+          "node_id": "leaf:root:6",
+          "kind": "user",
+          "date": "2026-11-21T13:25:00Z",
+          "text": "Next milestone: bidirectional [[Obsidian Vault Sync]] with YAML frontmatter and [[wikilinks]], plus a vendor-neutral [[MCP Memory Bridge]] so external memory graphs interoperate cleanly. #obsidian #interoperability"
+        },
+        {
+          "id": 7,
+          "node_id": "leaf:root:7",
+          "kind": "steward",
+          "date": "2026-11-22T15:50:00Z",
+          "text": "Completed ObsidianVaultConnector, JSONLMemoryConnector, and stdio MCPMemoryBridge in commit 9f8e7d6c. Exported the interactive force-directed memory graph UI with zero external CDNs. #obsidian #graph-ui"
+        }
+      ]
+    },
+    {
+      "id": "node:root:0+4",
+      "label": "L2 0+4",
+      "title": "root summary 0+4 (level 2, 4 messages)",
+      "type": "summary",
+      "branch": "root",
+      "mode": "chat",
+      "level": 2,
+      "date": "2026-11-17T16:20:00Z",
+      "span": "0..3",
+      "pando_id": "0+4",
+      "header": "[11-16 09:15–11-17 16:20 · user, steward · a1b2c3d4 board-0201]",
+      "summary": "Core reversible architecture locked: append-only JSONL log, BLAKE2b lexical recall, sawtoo",
+      "markdown": "---\npando_id: \"0+4\"\nbranch: \"root\"\nkind: summary\nlevel: 2\ndate: \"2026-11-17\"\nspan: \"0..3\"\nparent: \"0+8\"\nreversible: true\nmode: \"chat\"\n---\n\n# Summary 0+4 (root)\n\n\u003e Header: `[11-16 09:15–11-17 16:20 · user, steward · a1b2c3d4 board-0201]`\n\nCore reversible architecture locked: append-only JSONL log, BLAKE2b lexical recall, sawtoo\n\n## Children\n- [[root-0+2]]\n- [[root-2+2]]\n\nParent: [[root-0+8]]\n",
+      "in_view": true,
+      "children": [
+        "node:root:0+2",
+        "node:root:2+2"
+      ],
+      "messages": [
+        {
+          "id": 0,
+          "node_id": "leaf:root:0",
+          "kind": "user",
+          "date": "2026-11-16T09:15:00Z",
+          "text": "Starting the standalone Pando repository. Let us preserve Victor Taelin's [[OptMem Lineage]] invariant: every original message stays verbatim in append-only JSONL logs under main/ so nothing is ever lost during compression. #reversible-memory #architecture"
+        },
+        {
+          "id": 1,
+          "node_id": "leaf:root:1",
+          "kind": "steward",
+          "date": "2026-11-16T14:40:00Z",
+          "text": "Agreed. Implemented zero-model lexical recall using 4096-dimension BLAKE2b signed feature hashing in commit a1b2c3d4 for board-0201. Recall scans both summary frontiers and raw leaves with zero network calls. #lexical-search #local-first"
+        },
+        {
+          "id": 2,
+          "node_id": "leaf:root:2",
+          "kind": "user",
+          "date": "2026-11-17T11:05:00Z",
+          "text": "How should we keep the active context window bounded as conversations grow past thousands of turns without dropping recent precision? Check [[Bounded View Sawtooth]]. #context-budget"
+        },
+        {
+          "id": 3,
+          "node_id": "leaf:root:3",
+          "kind": "steward",
+          "date": "2026-11-17T16:20:00Z",
+          "text": "The sawtooth planner merges the most-due sibling pairs whenever view.json exceeds 128 KiB down to 64 KiB, while rule-generated headers carry UTC spans, speakers, commits, and dates outside the 512-byte summary cap. #sawtooth #reversible-memory"
+        }
+      ]
+    },
+    {
+      "id": "node:root:4+4",
+      "label": "L2 4+4",
+      "title": "root summary 4+4 (level 2, 4 messages)",
+      "type": "summary",
+      "branch": "root",
+      "mode": "chat",
+      "level": 2,
+      "date": "2026-11-22T15:50:00Z",
+      "span": "4..7",
+      "pando_id": "4+4",
+      "header": "[11-19 10:30–11-22 15:50 · user, steward · board-0244 9f8e7d6c]",
+      "summary": "Scale and interoperability complete: chat/corpus modes, SubStore parallel workers, stratif",
+      "markdown": "---\npando_id: \"4+4\"\nbranch: \"root\"\nkind: summary\nlevel: 2\ndate: \"2026-11-22\"\nspan: \"4..7\"\nparent: \"0+8\"\nreversible: true\nmode: \"chat\"\n---\n\n# Summary 4+4 (root)\n\n\u003e Header: `[11-19 10:30–11-22 15:50 · user, steward · board-0244 9f8e7d6c]`\n\nScale and interoperability complete: chat/corpus modes, SubStore parallel workers, stratif\n\n## Children\n- [[root-4+2]]\n- [[root-6+2]]\n\nParent: [[root-0+8]]\n",
+      "in_view": true,
+      "children": [
+        "node:root:4+2",
+        "node:root:6+2"
+      ],
+      "messages": [
+        {
+          "id": 4,
+          "node_id": "leaf:root:4",
+          "kind": "user",
+          "date": "2026-11-19T10:30:00Z",
+          "text": "We also want Pando to index dated essays, technical notes, and Obsidian vaults cleanly. Let us keep mode: chat distinct from mode: corpus so written corpora keep theses and named distinctions intact. #corpus-mode"
+        },
+        {
+          "id": 5,
+          "node_id": "leaf:root:5",
+          "kind": "steward",
+          "date": "2026-11-19T18:10:00Z",
+          "text": "Merged SubStore-sharded worker pools (--workers N) and --trial-stratified N for board-0244. Independent branches now tend concurrently while each store maintains strict sequential binary tree order. #parallel-tend #corpus-mode"
+        },
+        {
+          "id": 6,
+          "node_id": "leaf:root:6",
+          "kind": "user",
+          "date": "2026-11-21T13:25:00Z",
+          "text": "Next milestone: bidirectional [[Obsidian Vault Sync]] with YAML frontmatter and [[wikilinks]], plus a vendor-neutral [[MCP Memory Bridge]] so external memory graphs interoperate cleanly. #obsidian #interoperability"
+        },
+        {
+          "id": 7,
+          "node_id": "leaf:root:7",
+          "kind": "steward",
+          "date": "2026-11-22T15:50:00Z",
+          "text": "Completed ObsidianVaultConnector, JSONLMemoryConnector, and stdio MCPMemoryBridge in commit 9f8e7d6c. Exported the interactive force-directed memory graph UI with zero external CDNs. #obsidian #graph-ui"
+        }
+      ]
+    },
+    {
+      "id": "node:root:0+8",
+      "label": "L3 0+8",
+      "title": "root summary 0+8 (level 3, 8 messages)",
+      "type": "summary",
+      "branch": "root",
+      "mode": "chat",
+      "level": 3,
+      "date": "2026-11-22T15:50:00Z",
+      "span": "0..7",
+      "pando_id": "0+8",
+      "header": "[11-16 09:15–11-22 15:50 · user, steward · a1b2c3d4 board-0201 board-0244 9f8e7d6c]",
+      "summary": "End-to-end standalone Pando milestone: OptMem-lineage reversible tree, deterministic heade",
+      "markdown": "---\npando_id: \"0+8\"\nbranch: \"root\"\nkind: summary\nlevel: 3\ndate: \"2026-11-22\"\nspan: \"0..7\"\nparent: \"\"\nreversible: true\nmode: \"chat\"\n---\n\n# Summary 0+8 (root)\n\n\u003e Header: `[11-16 09:15–11-22 15:50 · user, steward · a1b2c3d4 board-0201 board-0244 9f8e7d6c]`\n\nEnd-to-end standalone Pando milestone: OptMem-lineage reversible tree, deterministic heade\n\n## Children\n- [[root-0+4]]\n- [[root-4+4]]\n",
+      "children": [
+        "node:root:0+4",
+        "node:root:4+4"
+      ],
+      "messages": [
+        {
+          "id": 0,
+          "node_id": "leaf:root:0",
+          "kind": "user",
+          "date": "2026-11-16T09:15:00Z",
+          "text": "Starting the standalone Pando repository. Let us preserve Victor Taelin's [[OptMem Lineage]] invariant: every original message stays verbatim in append-only JSONL logs under main/ so nothing is ever lost during compression. #reversible-memory #architecture"
+        },
+        {
+          "id": 1,
+          "node_id": "leaf:root:1",
+          "kind": "steward",
+          "date": "2026-11-16T14:40:00Z",
+          "text": "Agreed. Implemented zero-model lexical recall using 4096-dimension BLAKE2b signed feature hashing in commit a1b2c3d4 for board-0201. Recall scans both summary frontiers and raw leaves with zero network calls. #lexical-search #local-first"
+        },
+        {
+          "id": 2,
+          "node_id": "leaf:root:2",
+          "kind": "user",
+          "date": "2026-11-17T11:05:00Z",
+          "text": "How should we keep the active context window bounded as conversations grow past thousands of turns without dropping recent precision? Check [[Bounded View Sawtooth]]. #context-budget"
+        },
+        {
+          "id": 3,
+          "node_id": "leaf:root:3",
+          "kind": "steward",
+          "date": "2026-11-17T16:20:00Z",
+          "text": "The sawtooth planner merges the most-due sibling pairs whenever view.json exceeds 128 KiB down to 64 KiB, while rule-generated headers carry UTC spans, speakers, commits, and dates outside the 512-byte summary cap. #sawtooth #reversible-memory"
+        },
+        {
+          "id": 4,
+          "node_id": "leaf:root:4",
+          "kind": "user",
+          "date": "2026-11-19T10:30:00Z",
+          "text": "We also want Pando to index dated essays, technical notes, and Obsidian vaults cleanly. Let us keep mode: chat distinct from mode: corpus so written corpora keep theses and named distinctions intact. #corpus-mode"
+        },
+        {
+          "id": 5,
+          "node_id": "leaf:root:5",
+          "kind": "steward",
+          "date": "2026-11-19T18:10:00Z",
+          "text": "Merged SubStore-sharded worker pools (--workers N) and --trial-stratified N for board-0244. Independent branches now tend concurrently while each store maintains strict sequential binary tree order. #parallel-tend #corpus-mode"
+        },
+        {
+          "id": 6,
+          "node_id": "leaf:root:6",
+          "kind": "user",
+          "date": "2026-11-21T13:25:00Z",
+          "text": "Next milestone: bidirectional [[Obsidian Vault Sync]] with YAML frontmatter and [[wikilinks]], plus a vendor-neutral [[MCP Memory Bridge]] so external memory graphs interoperate cleanly. #obsidian #interoperability"
+        },
+        {
+          "id": 7,
+          "node_id": "leaf:root:7",
+          "kind": "steward",
+          "date": "2026-11-22T15:50:00Z",
+          "text": "Completed ObsidianVaultConnector, JSONLMemoryConnector, and stdio MCPMemoryBridge in commit 9f8e7d6c. Exported the interactive force-directed memory graph UI with zero external CDNs. #obsidian #graph-ui"
+        }
+      ]
+    },
+    {
+      "id": "branch:obsidian-vault",
+      "label": "obsidian-vault",
+      "title": "obsidian-vault",
+      "type": "branch",
+      "branch": "obsidian-vault",
+      "mode": "corpus",
+      "level": -1,
+      "date": "2026-11-22T00:00:00Z",
+      "summary": "[11-20 00:00–11-22 00:00 · past] Obsidian vault sync and the vendor-neutral MCP memory bridge connect Pando trees to Markdo",
+      "markdown": "---\npando_id: \"branch:obsidian-vault\"\nkind: branch\nbranch: \"obsidian-vault\"\nmode: \"corpus\"\ndate: \"2026-11-22\"\nmessages: 6\nreversible: true\n---\n\n# obsidian-vault\n\n[11-20 00:00–11-22 00:00 · past] Obsidian vault sync and the vendor-neutral MCP memory bridge connect Pando trees to Markdo\n\n## Root Nodes\n- [[obsidian-vault-0+4]]\n- [[obsidian-vault-4+2]]\n"
+    },
+    {
+      "id": "leaf:obsidian-vault:0",
+      "label": "OptMem Lineage",
+      "title": "OptMem Lineage",
+      "type": "obsidian",
+      "branch": "obsidian-vault",
+      "mode": "corpus",
+      "level": 0,
+      "date": "2026-11-16T00:00:00Z",
+      "span": "0..0",
+      "pando_id": "0+1",
+      "summary": "[obsidian:notes/OptMem Lineage.md] # OptMem Lineage\n\nPando inherits its reversible memory structure from Victor Taelin's OptMem and OptChat architecture. Rather than replacing old ",
+      "verbatim": "# OptMem Lineage\n\nPando inherits its reversible memory structure from Victor Taelin's OptMem and OptChat architecture. Rather than replacing old messages with lossy embeddings alone, every message remains addressable verbatim while [[Binary Summary Trees]] compress history hierarchically.\n\n#reversible-memory #optmem",
+      "markdown": "---\npando_id: \"0+1\"\nbranch: \"obsidian-vault\"\nkind: \"past\"\ndate: \"2026-11-16T00:00:00Z\"\nparent: \"0+2\"\nreversible: true\ncontent_hash: \"81fb79ca8b5d33425038c736\"\nsource_note: \"notes/OptMem Lineage.md\"\ntags: [reversible-memory, optmem]\n---\n\n# OptMem Lineage\n\n# OptMem Lineage\n\nPando inherits its reversible memory structure from Victor Taelin's OptMem and OptChat architecture. Rather than replacing old messages with lossy embeddings alone, every message remains addressable verbatim while [[Binary Summary Trees]] compress history hierarchically.\n\n#reversible-memory #optmem\n\n---\nParent summary: [[obsidian-vault-0+2]]\n",
+      "source_path": "notes/OptMem Lineage.md",
+      "tags": [
+        "reversible-memory",
+        "optmem"
+      ],
+      "wikilinks": [
+        "Binary Summary Trees"
+      ]
+    },
+    {
+      "id": "leaf:obsidian-vault:1",
+      "label": "Binary Summary Trees",
+      "title": "Binary Summary Trees",
+      "type": "obsidian",
+      "branch": "obsidian-vault",
+      "mode": "corpus",
+      "level": 0,
+      "date": "2026-11-17T00:00:00Z",
+      "span": "1..1",
+      "pando_id": "1+1",
+      "summary": "[obsidian:notes/Binary Summary Trees.md] # Binary Summary Trees\n\nA power-of-two binary tree over message indices pairs adjacent spans (0+2, 2+2, 0+4, 0+8). Expanding any internal s",
+      "verbatim": "# Binary Summary Trees\n\nA power-of-two binary tree over message indices pairs adjacent spans (0+2, 2+2, 0+4, 0+8). Expanding any internal summary node unfolds its two child summaries or exact verbatim leaves in O(log N) steps. Connects [[OptMem Lineage]] and [[Bounded View Sawtooth]].\n\n#reversible-memory #data-structures",
+      "markdown": "---\npando_id: \"1+1\"\nbranch: \"obsidian-vault\"\nkind: \"past\"\ndate: \"2026-11-17T00:00:00Z\"\nparent: \"0+2\"\nreversible: true\ncontent_hash: \"0546c853da896b0c88081362\"\nsource_note: \"notes/Binary Summary Trees.md\"\ntags: [reversible-memory, data-structures]\n---\n\n# Binary Summary Trees\n\n# Binary Summary Trees\n\nA power-of-two binary tree over message indices pairs adjacent spans (0+2, 2+2, 0+4, 0+8). Expanding any internal summary node unfolds its two child summaries or exact verbatim leaves in O(log N) steps. Connects [[OptMem Lineage]] and [[Bounded View Sawtooth]].\n\n#reversible-memory #data-structures\n\n---\nParent summary: [[obsidian-vault-0+2]]\n",
+      "source_path": "notes/Binary Summary Trees.md",
+      "tags": [
+        "reversible-memory",
+        "data-structures"
+      ],
+      "wikilinks": [
+        "OptMem Lineage",
+        "Bounded View Sawtooth"
+      ]
+    },
+    {
+      "id": "leaf:obsidian-vault:2",
+      "label": "Local-First Storage",
+      "title": "Local-First Storage",
+      "type": "obsidian",
+      "branch": "obsidian-vault",
+      "mode": "corpus",
+      "level": 0,
+      "date": "2026-11-18T00:00:00Z",
+      "span": "2..2",
+      "pando_id": "2+1",
+      "summary": "[11-18 00:00 · past] [obsidian:notes/Local-First Storage.md] # Local-First Storage  The primary copy lives on d",
+      "verbatim": "# Local-First Storage\n\nThe primary copy lives on disk in human-inspectable daily JSONL files under main/ and tree/. Readers take no lock and never block writers. Atomic temp-file renames keep view.json consistent even across power loss. See [[Obsidian Vault Sync]].\n\n#local-first #storage",
+      "markdown": "---\npando_id: \"2+1\"\nbranch: \"obsidian-vault\"\nkind: \"past\"\ndate: \"2026-11-18T00:00:00Z\"\nparent: \"2+2\"\nreversible: true\ncontent_hash: \"ba85bfdde3d5fa1226378863\"\nsource_note: \"notes/Local-First Storage.md\"\ntags: [local-first, storage]\n---\n\n# Local-First Storage\n\n# Local-First Storage\n\nThe primary copy lives on disk in human-inspectable daily JSONL files under main/ and tree/. Readers take no lock and never block writers. Atomic temp-file renames keep view.json consistent even across power loss. See [[Obsidian Vault Sync]].\n\n#local-first #storage\n\n---\nParent summary: [[obsidian-vault-2+2]]\n",
+      "source_path": "notes/Local-First Storage.md",
+      "in_view": true,
+      "tags": [
+        "local-first",
+        "storage"
+      ],
+      "wikilinks": [
+        "Obsidian Vault Sync"
+      ]
+    },
+    {
+      "id": "leaf:obsidian-vault:3",
+      "label": "Bounded View Sawtooth",
+      "title": "Bounded View Sawtooth",
+      "type": "obsidian",
+      "branch": "obsidian-vault",
+      "mode": "corpus",
+      "level": 0,
+      "date": "2026-11-19T00:00:00Z",
+      "span": "3..3",
+      "pando_id": "3+1",
+      "summary": "[11-19 00:00 · past] [obsidian:notes/Bounded View Sawtooth.md] # Bounded View Sawtooth  When the active view gr",
+      "verbatim": "# Bounded View Sawtooth\n\nWhen the active view grows past 128 KiB, a heap-backed planner merges the most-due older sibling pairs until the view drops to 64 KiB. Recent messages stay fine-grained while distant eras fold cleanly into [[Binary Summary Trees]].\n\n#context-budget #sawtooth",
+      "markdown": "---\npando_id: \"3+1\"\nbranch: \"obsidian-vault\"\nkind: \"past\"\ndate: \"2026-11-19T00:00:00Z\"\nparent: \"2+2\"\nreversible: true\ncontent_hash: \"075bc5b0656bd7d038112a01\"\nsource_note: \"notes/Bounded View Sawtooth.md\"\ntags: [context-budget, sawtooth]\n---\n\n# Bounded View Sawtooth\n\n# Bounded View Sawtooth\n\nWhen the active view grows past 128 KiB, a heap-backed planner merges the most-due older sibling pairs until the view drops to 64 KiB. Recent messages stay fine-grained while distant eras fold cleanly into [[Binary Summary Trees]].\n\n#context-budget #sawtooth\n\n---\nParent summary: [[obsidian-vault-2+2]]\n",
+      "source_path": "notes/Bounded View Sawtooth.md",
+      "in_view": true,
+      "tags": [
+        "context-budget",
+        "sawtooth"
+      ],
+      "wikilinks": [
+        "Binary Summary Trees"
+      ]
+    },
+    {
+      "id": "leaf:obsidian-vault:4",
+      "label": "Obsidian Vault Sync",
+      "title": "Obsidian Vault Sync",
+      "type": "obsidian",
+      "branch": "obsidian-vault",
+      "mode": "corpus",
+      "level": 0,
+      "date": "2026-11-20T00:00:00Z",
+      "span": "4..4",
+      "pando_id": "4+1",
+      "summary": "[11-20 00:00 · past] [obsidian:notes/Obsidian Vault Sync.md] # Obsidian Vault Sync  ExportToVault writes branch",
+      "verbatim": "# Obsidian Vault Sync\n\nExportToVault writes branches, summary nodes, verbatim leaves, extracted entities, and an Index.md Map of Content with YAML frontmatter. ImportFromVault hashes note content so unchanged files skip idempotently while edits append cleanly to [[Local-First Storage]].\n\n#obsidian #corpus-mode",
+      "markdown": "---\npando_id: \"4+1\"\nbranch: \"obsidian-vault\"\nkind: \"past\"\ndate: \"2026-11-20T00:00:00Z\"\nparent: \"4+2\"\nreversible: true\ncontent_hash: \"f2db43360e3c55ddfa5dc3d7\"\nsource_note: \"notes/Obsidian Vault Sync.md\"\ntags: [obsidian, corpus-mode]\n---\n\n# Obsidian Vault Sync\n\n# Obsidian Vault Sync\n\nExportToVault writes branches, summary nodes, verbatim leaves, extracted entities, and an Index.md Map of Content with YAML frontmatter. ImportFromVault hashes note content so unchanged files skip idempotently while edits append cleanly to [[Local-First Storage]].\n\n#obsidian #corpus-mode\n\n---\nParent summary: [[obsidian-vault-4+2]]\n",
+      "source_path": "notes/Obsidian Vault Sync.md",
+      "in_view": true,
+      "tags": [
+        "obsidian",
+        "corpus-mode"
+      ],
+      "wikilinks": [
+        "Local-First Storage"
+      ]
+    },
+    {
+      "id": "leaf:obsidian-vault:5",
+      "label": "MCP Memory Bridge",
+      "title": "MCP Memory Bridge",
+      "type": "obsidian",
+      "branch": "obsidian-vault",
+      "mode": "corpus",
+      "level": 0,
+      "date": "2026-11-22T00:00:00Z",
+      "span": "5..5",
+      "pando_id": "5+1",
+      "summary": "[11-22 00:00 · past] [obsidian:notes/MCP Memory Bridge.md] # MCP Memory Bridge  The pluggable MemoryConnector i",
+      "verbatim": "# MCP Memory Bridge\n\nThe pluggable MemoryConnector interface bridges Pando to [[Obsidian Vault Sync]], portable JSONL adapters (Mem0, Graphiti, Zep, SQLite), and any external stdio JSON-RPC 2.0 MCP semantic-memory server without vendor lock-in.\n\n#interoperability #mcp",
+      "markdown": "---\npando_id: \"5+1\"\nbranch: \"obsidian-vault\"\nkind: \"past\"\ndate: \"2026-11-22T00:00:00Z\"\nparent: \"4+2\"\nreversible: true\ncontent_hash: \"1b1a3a0b6d2e071921369ba8\"\nsource_note: \"notes/MCP Memory Bridge.md\"\ntags: [interoperability, mcp]\n---\n\n# MCP Memory Bridge\n\n# MCP Memory Bridge\n\nThe pluggable MemoryConnector interface bridges Pando to [[Obsidian Vault Sync]], portable JSONL adapters (Mem0, Graphiti, Zep, SQLite), and any external stdio JSON-RPC 2.0 MCP semantic-memory server without vendor lock-in.\n\n#interoperability #mcp\n\n---\nParent summary: [[obsidian-vault-4+2]]\n",
+      "source_path": "notes/MCP Memory Bridge.md",
+      "in_view": true,
+      "tags": [
+        "interoperability",
+        "mcp"
+      ],
+      "wikilinks": [
+        "Obsidian Vault Sync"
+      ]
+    },
+    {
+      "id": "node:obsidian-vault:0+2",
+      "label": "L1 0+2",
+      "title": "obsidian-vault summary 0+2 (level 1, 2 messages)",
+      "type": "summary",
+      "branch": "obsidian-vault",
+      "mode": "corpus",
+      "level": 1,
+      "date": "2026-11-17T00:00:00Z",
+      "span": "0..1",
+      "pando_id": "0+2",
+      "header": "[11-16 00:00–11-17 00:00 · past]",
+      "summary": "OptMem and binary summary trees guarantee logarithmic zoom from coarse eras to exact verba",
+      "markdown": "---\npando_id: \"0+2\"\nbranch: \"obsidian-vault\"\nkind: summary\nlevel: 1\ndate: \"2026-11-17\"\nspan: \"0..1\"\nparent: \"0+4\"\nreversible: true\nmode: \"corpus\"\n---\n\n# Summary 0+2 (obsidian-vault)\n\n\u003e Header: `[11-16 00:00–11-17 00:00 · past]`\n\nOptMem and binary summary trees guarantee logarithmic zoom from coarse eras to exact verba\n\n## Children\n- [[obsidian-vault-msg-0000]]\n- [[obsidian-vault-msg-0001]]\n\nParent: [[obsidian-vault-0+4]]\n",
+      "in_view": true,
+      "children": [
+        "leaf:obsidian-vault:0",
+        "leaf:obsidian-vault:1"
+      ],
+      "messages": [
+        {
+          "id": 0,
+          "node_id": "leaf:obsidian-vault:0",
+          "kind": "past",
+          "date": "2026-11-16T00:00:00Z",
+          "text": "# OptMem Lineage\n\nPando inherits its reversible memory structure from Victor Taelin's OptMem and OptChat architecture. Rather than replacing old messages with lossy embeddings alone, every message remains addressable verbatim while [[Binary Summary Trees]] compress history hierarchically.\n\n#reversible-memory #optmem",
+          "note_path": "notes/OptMem Lineage.md"
+        },
+        {
+          "id": 1,
+          "node_id": "leaf:obsidian-vault:1",
+          "kind": "past",
+          "date": "2026-11-17T00:00:00Z",
+          "text": "# Binary Summary Trees\n\nA power-of-two binary tree over message indices pairs adjacent spans (0+2, 2+2, 0+4, 0+8). Expanding any internal summary node unfolds its two child summaries or exact verbatim leaves in O(log N) steps. Connects [[OptMem Lineage]] and [[Bounded View Sawtooth]].\n\n#reversible-memory #data-structures",
+          "note_path": "notes/Binary Summary Trees.md"
+        }
+      ]
+    },
+    {
+      "id": "node:obsidian-vault:2+2",
+      "label": "L1 2+2",
+      "title": "obsidian-vault summary 2+2 (level 1, 2 messages)",
+      "type": "summary",
+      "branch": "obsidian-vault",
+      "mode": "corpus",
+      "level": 1,
+      "date": "2026-11-19T00:00:00Z",
+      "span": "2..3",
+      "pando_id": "2+2",
+      "header": "[11-18 00:00–11-19 00:00 · past]",
+      "summary": "Local-first storage and the sawtooth view keep the primary copy on disk inside a bounded 6",
+      "markdown": "---\npando_id: \"2+2\"\nbranch: \"obsidian-vault\"\nkind: summary\nlevel: 1\ndate: \"2026-11-19\"\nspan: \"2..3\"\nparent: \"0+4\"\nreversible: true\nmode: \"corpus\"\n---\n\n# Summary 2+2 (obsidian-vault)\n\n\u003e Header: `[11-18 00:00–11-19 00:00 · past]`\n\nLocal-first storage and the sawtooth view keep the primary copy on disk inside a bounded 6\n\n## Children\n- [[obsidian-vault-msg-0002]]\n- [[obsidian-vault-msg-0003]]\n\nParent: [[obsidian-vault-0+4]]\n",
+      "children": [
+        "leaf:obsidian-vault:2",
+        "leaf:obsidian-vault:3"
+      ],
+      "messages": [
+        {
+          "id": 2,
+          "node_id": "leaf:obsidian-vault:2",
+          "kind": "past",
+          "date": "2026-11-18T00:00:00Z",
+          "text": "# Local-First Storage\n\nThe primary copy lives on disk in human-inspectable daily JSONL files under main/ and tree/. Readers take no lock and never block writers. Atomic temp-file renames keep view.json consistent even across power loss. See [[Obsidian Vault Sync]].\n\n#local-first #storage",
+          "note_path": "notes/Local-First Storage.md"
+        },
+        {
+          "id": 3,
+          "node_id": "leaf:obsidian-vault:3",
+          "kind": "past",
+          "date": "2026-11-19T00:00:00Z",
+          "text": "# Bounded View Sawtooth\n\nWhen the active view grows past 128 KiB, a heap-backed planner merges the most-due older sibling pairs until the view drops to 64 KiB. Recent messages stay fine-grained while distant eras fold cleanly into [[Binary Summary Trees]].\n\n#context-budget #sawtooth",
+          "note_path": "notes/Bounded View Sawtooth.md"
+        }
+      ]
+    },
+    {
+      "id": "node:obsidian-vault:4+2",
+      "label": "L1 4+2",
+      "title": "obsidian-vault summary 4+2 (level 1, 2 messages)",
+      "type": "summary",
+      "branch": "obsidian-vault",
+      "mode": "corpus",
+      "level": 1,
+      "date": "2026-11-22T00:00:00Z",
+      "span": "4..5",
+      "pando_id": "4+2",
+      "header": "[11-20 00:00–11-22 00:00 · past]",
+      "summary": "Obsidian vault sync and the vendor-neutral MCP memory bridge connect Pando trees to Markdo",
+      "markdown": "---\npando_id: \"4+2\"\nbranch: \"obsidian-vault\"\nkind: summary\nlevel: 1\ndate: \"2026-11-22\"\nspan: \"4..5\"\nparent: \"\"\nreversible: true\nmode: \"corpus\"\n---\n\n# Summary 4+2 (obsidian-vault)\n\n\u003e Header: `[11-20 00:00–11-22 00:00 · past]`\n\nObsidian vault sync and the vendor-neutral MCP memory bridge connect Pando trees to Markdo\n\n## Children\n- [[obsidian-vault-msg-0004]]\n- [[obsidian-vault-msg-0005]]\n",
+      "children": [
+        "leaf:obsidian-vault:4",
+        "leaf:obsidian-vault:5"
+      ],
+      "messages": [
+        {
+          "id": 4,
+          "node_id": "leaf:obsidian-vault:4",
+          "kind": "past",
+          "date": "2026-11-20T00:00:00Z",
+          "text": "# Obsidian Vault Sync\n\nExportToVault writes branches, summary nodes, verbatim leaves, extracted entities, and an Index.md Map of Content with YAML frontmatter. ImportFromVault hashes note content so unchanged files skip idempotently while edits append cleanly to [[Local-First Storage]].\n\n#obsidian #corpus-mode",
+          "note_path": "notes/Obsidian Vault Sync.md"
+        },
+        {
+          "id": 5,
+          "node_id": "leaf:obsidian-vault:5",
+          "kind": "past",
+          "date": "2026-11-22T00:00:00Z",
+          "text": "# MCP Memory Bridge\n\nThe pluggable MemoryConnector interface bridges Pando to [[Obsidian Vault Sync]], portable JSONL adapters (Mem0, Graphiti, Zep, SQLite), and any external stdio JSON-RPC 2.0 MCP semantic-memory server without vendor lock-in.\n\n#interoperability #mcp",
+          "note_path": "notes/MCP Memory Bridge.md"
+        }
+      ]
+    },
+    {
+      "id": "node:obsidian-vault:0+4",
+      "label": "L2 0+4",
+      "title": "obsidian-vault summary 0+4 (level 2, 4 messages)",
+      "type": "summary",
+      "branch": "obsidian-vault",
+      "mode": "corpus",
+      "level": 2,
+      "date": "2026-11-19T00:00:00Z",
+      "span": "0..3",
+      "pando_id": "0+4",
+      "header": "[11-16 00:00–11-19 00:00 · past]",
+      "summary": "Core reversible architecture locked: append-only JSONL log, BLAKE2b lexical recall, sawtoo",
+      "markdown": "---\npando_id: \"0+4\"\nbranch: \"obsidian-vault\"\nkind: summary\nlevel: 2\ndate: \"2026-11-19\"\nspan: \"0..3\"\nparent: \"\"\nreversible: true\nmode: \"corpus\"\n---\n\n# Summary 0+4 (obsidian-vault)\n\n\u003e Header: `[11-16 00:00–11-19 00:00 · past]`\n\nCore reversible architecture locked: append-only JSONL log, BLAKE2b lexical recall, sawtoo\n\n## Children\n- [[obsidian-vault-0+2]]\n- [[obsidian-vault-2+2]]\n",
+      "children": [
+        "node:obsidian-vault:0+2",
+        "node:obsidian-vault:2+2"
+      ],
+      "messages": [
+        {
+          "id": 0,
+          "node_id": "leaf:obsidian-vault:0",
+          "kind": "past",
+          "date": "2026-11-16T00:00:00Z",
+          "text": "# OptMem Lineage\n\nPando inherits its reversible memory structure from Victor Taelin's OptMem and OptChat architecture. Rather than replacing old messages with lossy embeddings alone, every message remains addressable verbatim while [[Binary Summary Trees]] compress history hierarchically.\n\n#reversible-memory #optmem",
+          "note_path": "notes/OptMem Lineage.md"
+        },
+        {
+          "id": 1,
+          "node_id": "leaf:obsidian-vault:1",
+          "kind": "past",
+          "date": "2026-11-17T00:00:00Z",
+          "text": "# Binary Summary Trees\n\nA power-of-two binary tree over message indices pairs adjacent spans (0+2, 2+2, 0+4, 0+8). Expanding any internal summary node unfolds its two child summaries or exact verbatim leaves in O(log N) steps. Connects [[OptMem Lineage]] and [[Bounded View Sawtooth]].\n\n#reversible-memory #data-structures",
+          "note_path": "notes/Binary Summary Trees.md"
+        },
+        {
+          "id": 2,
+          "node_id": "leaf:obsidian-vault:2",
+          "kind": "past",
+          "date": "2026-11-18T00:00:00Z",
+          "text": "# Local-First Storage\n\nThe primary copy lives on disk in human-inspectable daily JSONL files under main/ and tree/. Readers take no lock and never block writers. Atomic temp-file renames keep view.json consistent even across power loss. See [[Obsidian Vault Sync]].\n\n#local-first #storage",
+          "note_path": "notes/Local-First Storage.md"
+        },
+        {
+          "id": 3,
+          "node_id": "leaf:obsidian-vault:3",
+          "kind": "past",
+          "date": "2026-11-19T00:00:00Z",
+          "text": "# Bounded View Sawtooth\n\nWhen the active view grows past 128 KiB, a heap-backed planner merges the most-due older sibling pairs until the view drops to 64 KiB. Recent messages stay fine-grained while distant eras fold cleanly into [[Binary Summary Trees]].\n\n#context-budget #sawtooth",
+          "note_path": "notes/Bounded View Sawtooth.md"
+        }
+      ]
+    },
+    {
+      "id": "branch:systems-lab",
+      "label": "systems-lab",
+      "title": "systems-lab",
+      "type": "branch",
+      "branch": "systems-lab",
+      "mode": "chat",
+      "level": -1,
+      "date": "2026-11-22T09:30:00Z",
+      "summary": "[11-18 08:00–11-22 09:30 · user, steward · board-0310 5c4d3e2f] Systems verification summary: parallel SubStore tending, stratified evaluation, offline st",
+      "markdown": "---\npando_id: \"branch:systems-lab\"\nkind: branch\nbranch: \"systems-lab\"\nmode: \"chat\"\ndate: \"2026-11-22\"\nmessages: 4\nreversible: true\n---\n\n# systems-lab\n\n[11-18 08:00–11-22 09:30 · user, steward · board-0310 5c4d3e2f] Systems verification summary: parallel SubStore tending, stratified evaluation, offline st\n\n## Root Nodes\n- [[systems-lab-0+4]]\n"
+    },
+    {
+      "id": "leaf:systems-lab:0",
+      "label": "msg #0",
+      "title": "systems-lab message #0 (user)",
+      "type": "leaf",
+      "branch": "systems-lab",
+      "mode": "chat",
+      "level": 0,
+      "date": "2026-11-18T08:00:00Z",
+      "span": "0..0",
+      "pando_id": "0+1",
+      "summary": "[11-18 08:00 · user] Profiled SubStore worker sharding across 6 branches: throughput scales linearly with --wor",
+      "verbatim": "Profiled SubStore worker sharding across 6 branches: throughput scales linearly with --workers 4 while intra-branch tree ordering remains strictly deterministic. #parallel-tend",
+      "markdown": "---\npando_id: \"0+1\"\nbranch: \"systems-lab\"\nkind: \"user\"\ndate: \"2026-11-18T08:00:00Z\"\nparent: \"0+2\"\nreversible: true\ncontent_hash: \"222e3be563bbb35d5e3b2421\"\ntags: [parallel-tend]\n---\n\n# systems-lab message #0 (user)\n\nProfiled SubStore worker sharding across 6 branches: throughput scales linearly with --workers 4 while intra-branch tree ordering remains strictly deterministic. #parallel-tend\n\n---\nParent summary: [[systems-lab-0+2]]\n",
+      "in_view": true,
+      "tags": [
+        "parallel-tend"
+      ]
+    },
+    {
+      "id": "leaf:systems-lab:1",
+      "label": "msg #1",
+      "title": "systems-lab message #1 (steward)",
+      "type": "leaf",
+      "branch": "systems-lab",
+      "mode": "chat",
+      "level": 0,
+      "date": "2026-11-19T12:15:00Z",
+      "span": "1..1",
+      "pando_id": "1+1",
+      "summary": "[11-19 12:15 · steward] Stratified trials (--trial-stratified 12) sample root, branches, level-0 compressions, and",
+      "verbatim": "Stratified trials (--trial-stratified 12) sample root, branches, level-0 compressions, and multi-level merges deterministically for model-agnostic comparisons. #benchmarks",
+      "markdown": "---\npando_id: \"1+1\"\nbranch: \"systems-lab\"\nkind: \"steward\"\ndate: \"2026-11-19T12:15:00Z\"\nparent: \"0+2\"\nreversible: true\ncontent_hash: \"1dddea744705156a034241d0\"\ntags: [benchmarks]\n---\n\n# systems-lab message #1 (steward)\n\nStratified trials (--trial-stratified 12) sample root, branches, level-0 compressions, and multi-level merges deterministically for model-agnostic comparisons. #benchmarks\n\n---\nParent summary: [[systems-lab-0+2]]\n",
+      "in_view": true,
+      "tags": [
+        "benchmarks"
+      ]
+    },
+    {
+      "id": "leaf:systems-lab:2",
+      "label": "msg #2",
+      "title": "systems-lab message #2 (user)",
+      "type": "leaf",
+      "branch": "systems-lab",
+      "mode": "chat",
+      "level": 0,
+      "date": "2026-11-20T17:45:00Z",
+      "span": "2..2",
+      "pando_id": "2+1",
+      "summary": "[11-20 17:45 · user · board-0310] Verified zero third-party Go modules in go.mod for board-0310: offline compilation succeed",
+      "verbatim": "Verified zero third-party Go modules in go.mod for board-0310: offline compilation succeeds in under 2 seconds with pure Go stdlib. #local-first",
+      "markdown": "---\npando_id: \"2+1\"\nbranch: \"systems-lab\"\nkind: \"user\"\ndate: \"2026-11-20T17:45:00Z\"\nparent: \"2+2\"\nreversible: true\ncontent_hash: \"d6b7996003455b3845ca38fc\"\ntags: [local-first]\n---\n\n# systems-lab message #2 (user)\n\nVerified zero third-party Go modules in go.mod for board-0310: offline compilation succeeds in under 2 seconds with pure Go stdlib. #local-first\n\n---\nParent summary: [[systems-lab-2+2]]\n",
+      "in_view": true,
+      "tags": [
+        "local-first"
+      ]
+    },
+    {
+      "id": "leaf:systems-lab:3",
+      "label": "msg #3",
+      "title": "systems-lab message #3 (steward)",
+      "type": "leaf",
+      "branch": "systems-lab",
+      "mode": "chat",
+      "level": 0,
+      "date": "2026-11-22T09:30:00Z",
+      "span": "3..3",
+      "pando_id": "3+1",
+      "summary": "[11-22 09:30 · steward · 5c4d3e2f] All race-detector suites pass across core tree, lexical search, Obsidian round-trip sync, ",
+      "verbatim": "All race-detector suites pass across core tree, lexical search, Obsidian round-trip sync, and stdio MCP bridge in commit 5c4d3e2f. #mcp #reversible-memory",
+      "markdown": "---\npando_id: \"3+1\"\nbranch: \"systems-lab\"\nkind: \"steward\"\ndate: \"2026-11-22T09:30:00Z\"\nparent: \"2+2\"\nreversible: true\ncontent_hash: \"f7039f44ff704a0c5ef4709d\"\ntags: [mcp, reversible-memory]\n---\n\n# systems-lab message #3 (steward)\n\nAll race-detector suites pass across core tree, lexical search, Obsidian round-trip sync, and stdio MCP bridge in commit 5c4d3e2f. #mcp #reversible-memory\n\n---\nParent summary: [[systems-lab-2+2]]\n",
+      "in_view": true,
+      "tags": [
+        "mcp",
+        "reversible-memory"
+      ]
+    },
+    {
+      "id": "node:systems-lab:0+2",
+      "label": "L1 0+2",
+      "title": "systems-lab summary 0+2 (level 1, 2 messages)",
+      "type": "summary",
+      "branch": "systems-lab",
+      "mode": "chat",
+      "level": 1,
+      "date": "2026-11-19T12:15:00Z",
+      "span": "0..1",
+      "pando_id": "0+2",
+      "header": "[11-18 08:00–11-19 12:15 · user, steward]",
+      "summary": "SubStore worker sharding eliminates cross-branch lock contention while stratified trials b",
+      "markdown": "---\npando_id: \"0+2\"\nbranch: \"systems-lab\"\nkind: summary\nlevel: 1\ndate: \"2026-11-19\"\nspan: \"0..1\"\nparent: \"0+4\"\nreversible: true\nmode: \"chat\"\n---\n\n# Summary 0+2 (systems-lab)\n\n\u003e Header: `[11-18 08:00–11-19 12:15 · user, steward]`\n\nSubStore worker sharding eliminates cross-branch lock contention while stratified trials b\n\n## Children\n- [[systems-lab-msg-0000]]\n- [[systems-lab-msg-0001]]\n\nParent: [[systems-lab-0+4]]\n",
+      "children": [
+        "leaf:systems-lab:0",
+        "leaf:systems-lab:1"
+      ],
+      "messages": [
+        {
+          "id": 0,
+          "node_id": "leaf:systems-lab:0",
+          "kind": "user",
+          "date": "2026-11-18T08:00:00Z",
+          "text": "Profiled SubStore worker sharding across 6 branches: throughput scales linearly with --workers 4 while intra-branch tree ordering remains strictly deterministic. #parallel-tend"
+        },
+        {
+          "id": 1,
+          "node_id": "leaf:systems-lab:1",
+          "kind": "steward",
+          "date": "2026-11-19T12:15:00Z",
+          "text": "Stratified trials (--trial-stratified 12) sample root, branches, level-0 compressions, and multi-level merges deterministically for model-agnostic comparisons. #benchmarks"
+        }
+      ]
+    },
+    {
+      "id": "node:systems-lab:2+2",
+      "label": "L1 2+2",
+      "title": "systems-lab summary 2+2 (level 1, 2 messages)",
+      "type": "summary",
+      "branch": "systems-lab",
+      "mode": "chat",
+      "level": 1,
+      "date": "2026-11-22T09:30:00Z",
+      "span": "2..3",
+      "pando_id": "2+2",
+      "header": "[11-20 17:45–11-22 09:30 · user, steward · board-0310 5c4d3e2f]",
+      "summary": "Engineered the 64-128 KiB sawtooth view frontier with deterministic rule headers outside t",
+      "markdown": "---\npando_id: \"2+2\"\nbranch: \"systems-lab\"\nkind: summary\nlevel: 1\ndate: \"2026-11-22\"\nspan: \"2..3\"\nparent: \"0+4\"\nreversible: true\nmode: \"chat\"\n---\n\n# Summary 2+2 (systems-lab)\n\n\u003e Header: `[11-20 17:45–11-22 09:30 · user, steward · board-0310 5c4d3e2f]`\n\nEngineered the 64-128 KiB sawtooth view frontier with deterministic rule headers outside t\n\n## Children\n- [[systems-lab-msg-0002]]\n- [[systems-lab-msg-0003]]\n\nParent: [[systems-lab-0+4]]\n",
+      "children": [
+        "leaf:systems-lab:2",
+        "leaf:systems-lab:3"
+      ],
+      "messages": [
+        {
+          "id": 2,
+          "node_id": "leaf:systems-lab:2",
+          "kind": "user",
+          "date": "2026-11-20T17:45:00Z",
+          "text": "Verified zero third-party Go modules in go.mod for board-0310: offline compilation succeeds in under 2 seconds with pure Go stdlib. #local-first"
+        },
+        {
+          "id": 3,
+          "node_id": "leaf:systems-lab:3",
+          "kind": "steward",
+          "date": "2026-11-22T09:30:00Z",
+          "text": "All race-detector suites pass across core tree, lexical search, Obsidian round-trip sync, and stdio MCP bridge in commit 5c4d3e2f. #mcp #reversible-memory"
+        }
+      ]
+    },
+    {
+      "id": "node:systems-lab:0+4",
+      "label": "L2 0+4",
+      "title": "systems-lab summary 0+4 (level 2, 4 messages)",
+      "type": "summary",
+      "branch": "systems-lab",
+      "mode": "chat",
+      "level": 2,
+      "date": "2026-11-22T09:30:00Z",
+      "span": "0..3",
+      "pando_id": "0+4",
+      "header": "[11-18 08:00–11-22 09:30 · user, steward · board-0310 5c4d3e2f]",
+      "summary": "Systems verification summary: parallel SubStore tending, stratified evaluation, offline st",
+      "markdown": "---\npando_id: \"0+4\"\nbranch: \"systems-lab\"\nkind: summary\nlevel: 2\ndate: \"2026-11-22\"\nspan: \"0..3\"\nparent: \"\"\nreversible: true\nmode: \"chat\"\n---\n\n# Summary 0+4 (systems-lab)\n\n\u003e Header: `[11-18 08:00–11-22 09:30 · user, steward · board-0310 5c4d3e2f]`\n\nSystems verification summary: parallel SubStore tending, stratified evaluation, offline st\n\n## Children\n- [[systems-lab-0+2]]\n- [[systems-lab-2+2]]\n",
+      "children": [
+        "node:systems-lab:0+2",
+        "node:systems-lab:2+2"
+      ],
+      "messages": [
+        {
+          "id": 0,
+          "node_id": "leaf:systems-lab:0",
+          "kind": "user",
+          "date": "2026-11-18T08:00:00Z",
+          "text": "Profiled SubStore worker sharding across 6 branches: throughput scales linearly with --workers 4 while intra-branch tree ordering remains strictly deterministic. #parallel-tend"
+        },
+        {
+          "id": 1,
+          "node_id": "leaf:systems-lab:1",
+          "kind": "steward",
+          "date": "2026-11-19T12:15:00Z",
+          "text": "Stratified trials (--trial-stratified 12) sample root, branches, level-0 compressions, and multi-level merges deterministically for model-agnostic comparisons. #benchmarks"
+        },
+        {
+          "id": 2,
+          "node_id": "leaf:systems-lab:2",
+          "kind": "user",
+          "date": "2026-11-20T17:45:00Z",
+          "text": "Verified zero third-party Go modules in go.mod for board-0310: offline compilation succeeds in under 2 seconds with pure Go stdlib. #local-first"
+        },
+        {
+          "id": 3,
+          "node_id": "leaf:systems-lab:3",
+          "kind": "steward",
+          "date": "2026-11-22T09:30:00Z",
+          "text": "All race-detector suites pass across core tree, lexical search, Obsidian round-trip sync, and stdio MCP bridge in commit 5c4d3e2f. #mcp #reversible-memory"
+        }
+      ]
+    },
+    {
+      "id": "entity:5c4d3e2f",
+      "label": "5c4d3e2f",
+      "title": "5c4d3e2f",
+      "type": "entity",
+      "branch": "shared",
+      "mode": "chat",
+      "level": -1,
+      "date": "2026-11-22T09:30:00Z",
+      "summary": "Referenced by 1 node(s) across the memory graph.",
+      "markdown": "---\npando_id: \"entity:5c4d3e2f\"\nkind: entity\nreversible: true\n---\n\n# 5c4d3e2f\n\nReferenced by 1 memory node(s):\n\n- [[leaf:systems-lab:3]]\n"
+    },
+    {
+      "id": "entity:9f8e7d6c",
+      "label": "9f8e7d6c",
+      "title": "9f8e7d6c",
+      "type": "entity",
+      "branch": "shared",
+      "mode": "chat",
+      "level": -1,
+      "date": "2026-11-22T15:50:00Z",
+      "summary": "Referenced by 1 node(s) across the memory graph.",
+      "markdown": "---\npando_id: \"entity:9f8e7d6c\"\nkind: entity\nreversible: true\n---\n\n# 9f8e7d6c\n\nReferenced by 1 memory node(s):\n\n- [[leaf:root:7]]\n"
+    },
+    {
+      "id": "entity:a1b2c3d4",
+      "label": "a1b2c3d4",
+      "title": "a1b2c3d4",
+      "type": "entity",
+      "branch": "shared",
+      "mode": "chat",
+      "level": -1,
+      "date": "2026-11-16T14:40:00Z",
+      "summary": "Referenced by 1 node(s) across the memory graph.",
+      "markdown": "---\npando_id: \"entity:a1b2c3d4\"\nkind: entity\nreversible: true\n---\n\n# a1b2c3d4\n\nReferenced by 1 memory node(s):\n\n- [[leaf:root:1]]\n"
+    },
+    {
+      "id": "entity:architecture",
+      "label": "#architecture",
+      "title": "#architecture",
+      "type": "entity",
+      "branch": "shared",
+      "mode": "chat",
+      "level": -1,
+      "date": "2026-11-16T09:15:00Z",
+      "summary": "Referenced by 1 node(s) across the memory graph.",
+      "markdown": "---\npando_id: \"entity:architecture\"\nkind: entity\nreversible: true\n---\n\n# #architecture\n\nReferenced by 1 memory node(s):\n\n- [[leaf:root:0]]\n"
+    },
+    {
+      "id": "entity:benchmarks",
+      "label": "#benchmarks",
+      "title": "#benchmarks",
+      "type": "entity",
+      "branch": "shared",
+      "mode": "chat",
+      "level": -1,
+      "date": "2026-11-19T12:15:00Z",
+      "summary": "Referenced by 1 node(s) across the memory graph.",
+      "markdown": "---\npando_id: \"entity:benchmarks\"\nkind: entity\nreversible: true\n---\n\n# #benchmarks\n\nReferenced by 1 memory node(s):\n\n- [[leaf:systems-lab:1]]\n"
+    },
+    {
+      "id": "entity:board-0201",
+      "label": "board-0201",
+      "title": "board-0201",
+      "type": "entity",
+      "branch": "shared",
+      "mode": "chat",
+      "level": -1,
+      "date": "2026-11-16T14:40:00Z",
+      "summary": "Referenced by 1 node(s) across the memory graph.",
+      "markdown": "---\npando_id: \"entity:board-0201\"\nkind: entity\nreversible: true\n---\n\n# board-0201\n\nReferenced by 1 memory node(s):\n\n- [[leaf:root:1]]\n"
+    },
+    {
+      "id": "entity:board-0244",
+      "label": "board-0244",
+      "title": "board-0244",
+      "type": "entity",
+      "branch": "shared",
+      "mode": "chat",
+      "level": -1,
+      "date": "2026-11-19T18:10:00Z",
+      "summary": "Referenced by 1 node(s) across the memory graph.",
+      "markdown": "---\npando_id: \"entity:board-0244\"\nkind: entity\nreversible: true\n---\n\n# board-0244\n\nReferenced by 1 memory node(s):\n\n- [[leaf:root:5]]\n"
+    },
+    {
+      "id": "entity:board-0310",
+      "label": "board-0310",
+      "title": "board-0310",
+      "type": "entity",
+      "branch": "shared",
+      "mode": "chat",
+      "level": -1,
+      "date": "2026-11-20T17:45:00Z",
+      "summary": "Referenced by 1 node(s) across the memory graph.",
+      "markdown": "---\npando_id: \"entity:board-0310\"\nkind: entity\nreversible: true\n---\n\n# board-0310\n\nReferenced by 1 memory node(s):\n\n- [[leaf:systems-lab:2]]\n"
+    },
+    {
+      "id": "entity:context-budget",
+      "label": "#context-budget",
+      "title": "#context-budget",
+      "type": "entity",
+      "branch": "shared",
+      "mode": "chat",
+      "level": -1,
+      "date": "2026-11-17T11:05:00Z",
+      "summary": "Referenced by 2 node(s) across the memory graph.",
+      "markdown": "---\npando_id: \"entity:context-budget\"\nkind: entity\nreversible: true\n---\n\n# #context-budget\n\nReferenced by 2 memory node(s):\n\n- [[leaf:obsidian-vault:3]]\n- [[leaf:root:2]]\n"
+    },
+    {
+      "id": "entity:corpus-mode",
+      "label": "#corpus-mode",
+      "title": "#corpus-mode",
+      "type": "entity",
+      "branch": "shared",
+      "mode": "chat",
+      "level": -1,
+      "date": "2026-11-19T10:30:00Z",
+      "summary": "Referenced by 3 node(s) across the memory graph.",
+      "markdown": "---\npando_id: \"entity:corpus-mode\"\nkind: entity\nreversible: true\n---\n\n# #corpus-mode\n\nReferenced by 3 memory node(s):\n\n- [[leaf:obsidian-vault:4]]\n- [[leaf:root:4]]\n- [[leaf:root:5]]\n"
+    },
+    {
+      "id": "entity:data-structures",
+      "label": "#data-structures",
+      "title": "#data-structures",
+      "type": "entity",
+      "branch": "shared",
+      "mode": "chat",
+      "level": -1,
+      "date": "2026-11-17T00:00:00Z",
+      "summary": "Referenced by 1 node(s) across the memory graph.",
+      "markdown": "---\npando_id: \"entity:data-structures\"\nkind: entity\nreversible: true\n---\n\n# #data-structures\n\nReferenced by 1 memory node(s):\n\n- [[leaf:obsidian-vault:1]]\n"
+    },
+    {
+      "id": "entity:graph-ui",
+      "label": "#graph-ui",
+      "title": "#graph-ui",
+      "type": "entity",
+      "branch": "shared",
+      "mode": "chat",
+      "level": -1,
+      "date": "2026-11-22T15:50:00Z",
+      "summary": "Referenced by 1 node(s) across the memory graph.",
+      "markdown": "---\npando_id: \"entity:graph-ui\"\nkind: entity\nreversible: true\n---\n\n# #graph-ui\n\nReferenced by 1 memory node(s):\n\n- [[leaf:root:7]]\n"
+    },
+    {
+      "id": "entity:interoperability",
+      "label": "#interoperability",
+      "title": "#interoperability",
+      "type": "entity",
+      "branch": "shared",
+      "mode": "chat",
+      "level": -1,
+      "date": "2026-11-21T13:25:00Z",
+      "summary": "Referenced by 2 node(s) across the memory graph.",
+      "markdown": "---\npando_id: \"entity:interoperability\"\nkind: entity\nreversible: true\n---\n\n# #interoperability\n\nReferenced by 2 memory node(s):\n\n- [[leaf:obsidian-vault:5]]\n- [[leaf:root:6]]\n"
+    },
+    {
+      "id": "entity:lexical-search",
+      "label": "#lexical-search",
+      "title": "#lexical-search",
+      "type": "entity",
+      "branch": "shared",
+      "mode": "chat",
+      "level": -1,
+      "date": "2026-11-16T14:40:00Z",
+      "summary": "Referenced by 1 node(s) across the memory graph.",
+      "markdown": "---\npando_id: \"entity:lexical-search\"\nkind: entity\nreversible: true\n---\n\n# #lexical-search\n\nReferenced by 1 memory node(s):\n\n- [[leaf:root:1]]\n"
+    },
+    {
+      "id": "entity:local-first",
+      "label": "#local-first",
+      "title": "#local-first",
+      "type": "entity",
+      "branch": "shared",
+      "mode": "chat",
+      "level": -1,
+      "date": "2026-11-16T14:40:00Z",
+      "summary": "Referenced by 3 node(s) across the memory graph.",
+      "markdown": "---\npando_id: \"entity:local-first\"\nkind: entity\nreversible: true\n---\n\n# #local-first\n\nReferenced by 3 memory node(s):\n\n- [[leaf:obsidian-vault:2]]\n- [[leaf:root:1]]\n- [[leaf:systems-lab:2]]\n"
+    },
+    {
+      "id": "entity:mcp",
+      "label": "#mcp",
+      "title": "#mcp",
+      "type": "entity",
+      "branch": "shared",
+      "mode": "chat",
+      "level": -1,
+      "date": "2026-11-22T00:00:00Z",
+      "summary": "Referenced by 2 node(s) across the memory graph.",
+      "markdown": "---\npando_id: \"entity:mcp\"\nkind: entity\nreversible: true\n---\n\n# #mcp\n\nReferenced by 2 memory node(s):\n\n- [[leaf:obsidian-vault:5]]\n- [[leaf:systems-lab:3]]\n"
+    },
+    {
+      "id": "entity:obsidian",
+      "label": "#obsidian",
+      "title": "#obsidian",
+      "type": "entity",
+      "branch": "shared",
+      "mode": "chat",
+      "level": -1,
+      "date": "2026-11-20T00:00:00Z",
+      "summary": "Referenced by 3 node(s) across the memory graph.",
+      "markdown": "---\npando_id: \"entity:obsidian\"\nkind: entity\nreversible: true\n---\n\n# #obsidian\n\nReferenced by 3 memory node(s):\n\n- [[leaf:obsidian-vault:4]]\n- [[leaf:root:6]]\n- [[leaf:root:7]]\n"
+    },
+    {
+      "id": "entity:optmem",
+      "label": "#optmem",
+      "title": "#optmem",
+      "type": "entity",
+      "branch": "shared",
+      "mode": "chat",
+      "level": -1,
+      "date": "2026-11-16T00:00:00Z",
+      "summary": "Referenced by 1 node(s) across the memory graph.",
+      "markdown": "---\npando_id: \"entity:optmem\"\nkind: entity\nreversible: true\n---\n\n# #optmem\n\nReferenced by 1 memory node(s):\n\n- [[leaf:obsidian-vault:0]]\n"
+    },
+    {
+      "id": "entity:parallel-tend",
+      "label": "#parallel-tend",
+      "title": "#parallel-tend",
+      "type": "entity",
+      "branch": "shared",
+      "mode": "chat",
+      "level": -1,
+      "date": "2026-11-18T08:00:00Z",
+      "summary": "Referenced by 2 node(s) across the memory graph.",
+      "markdown": "---\npando_id: \"entity:parallel-tend\"\nkind: entity\nreversible: true\n---\n\n# #parallel-tend\n\nReferenced by 2 memory node(s):\n\n- [[leaf:root:5]]\n- [[leaf:systems-lab:0]]\n"
+    },
+    {
+      "id": "entity:reversible-memory",
+      "label": "#reversible-memory",
+      "title": "#reversible-memory",
+      "type": "entity",
+      "branch": "shared",
+      "mode": "chat",
+      "level": -1,
+      "date": "2026-11-16T00:00:00Z",
+      "summary": "Referenced by 5 node(s) across the memory graph.",
+      "markdown": "---\npando_id: \"entity:reversible-memory\"\nkind: entity\nreversible: true\n---\n\n# #reversible-memory\n\nReferenced by 5 memory node(s):\n\n- [[leaf:obsidian-vault:0]]\n- [[leaf:obsidian-vault:1]]\n- [[leaf:root:0]]\n- [[leaf:root:3]]\n- [[leaf:systems-lab:3]]\n"
+    },
+    {
+      "id": "entity:sawtooth",
+      "label": "#sawtooth",
+      "title": "#sawtooth",
+      "type": "entity",
+      "branch": "shared",
+      "mode": "chat",
+      "level": -1,
+      "date": "2026-11-17T16:20:00Z",
+      "summary": "Referenced by 2 node(s) across the memory graph.",
+      "markdown": "---\npando_id: \"entity:sawtooth\"\nkind: entity\nreversible: true\n---\n\n# #sawtooth\n\nReferenced by 2 memory node(s):\n\n- [[leaf:obsidian-vault:3]]\n- [[leaf:root:3]]\n"
+    },
+    {
+      "id": "entity:storage",
+      "label": "#storage",
+      "title": "#storage",
+      "type": "entity",
+      "branch": "shared",
+      "mode": "chat",
+      "level": -1,
+      "date": "2026-11-18T00:00:00Z",
+      "summary": "Referenced by 1 node(s) across the memory graph.",
+      "markdown": "---\npando_id: \"entity:storage\"\nkind: entity\nreversible: true\n---\n\n# #storage\n\nReferenced by 1 memory node(s):\n\n- [[leaf:obsidian-vault:2]]\n"
+    },
+    {
+      "id": "entity:wikilinks",
+      "label": "wikilinks",
+      "title": "wikilinks",
+      "type": "entity",
+      "branch": "shared",
+      "mode": "chat",
+      "level": -1,
+      "date": "",
+      "summary": "Referenced by 1 node(s) across the memory graph.",
+      "markdown": "---\npando_id: \"entity:wikilinks\"\nkind: entity\nreversible: true\n---\n\n# wikilinks\n\nReferenced by 1 memory node(s):\n\n- [[leaf:root:6]]\n"
+    }
+  ],
+  "edges": [
+    {
+      "source": "leaf:root:0",
+      "target": "entity:reversible-memory",
+      "kind": "tagged"
+    },
+    {
+      "source": "leaf:root:0",
+      "target": "entity:architecture",
+      "kind": "tagged"
+    },
+    {
+      "source": "leaf:root:1",
+      "target": "entity:lexical-search",
+      "kind": "tagged"
+    },
+    {
+      "source": "leaf:root:1",
+      "target": "entity:local-first",
+      "kind": "tagged"
+    },
+    {
+      "source": "leaf:root:1",
+      "target": "entity:a1b2c3d4",
+      "kind": "mentions"
+    },
+    {
+      "source": "leaf:root:1",
+      "target": "entity:board-0201",
+      "kind": "mentions"
+    },
+    {
+      "source": "leaf:root:2",
+      "target": "entity:context-budget",
+      "kind": "tagged"
+    },
+    {
+      "source": "leaf:root:3",
+      "target": "entity:sawtooth",
+      "kind": "tagged"
+    },
+    {
+      "source": "leaf:root:3",
+      "target": "entity:reversible-memory",
+      "kind": "tagged"
+    },
+    {
+      "source": "leaf:root:4",
+      "target": "entity:corpus-mode",
+      "kind": "tagged"
+    },
+    {
+      "source": "leaf:root:5",
+      "target": "entity:parallel-tend",
+      "kind": "tagged"
+    },
+    {
+      "source": "leaf:root:5",
+      "target": "entity:corpus-mode",
+      "kind": "tagged"
+    },
+    {
+      "source": "leaf:root:5",
+      "target": "entity:board-0244",
+      "kind": "mentions"
+    },
+    {
+      "source": "leaf:root:6",
+      "target": "entity:obsidian",
+      "kind": "tagged"
+    },
+    {
+      "source": "leaf:root:6",
+      "target": "entity:interoperability",
+      "kind": "tagged"
+    },
+    {
+      "source": "leaf:root:7",
+      "target": "entity:obsidian",
+      "kind": "tagged"
+    },
+    {
+      "source": "leaf:root:7",
+      "target": "entity:graph-ui",
+      "kind": "tagged"
+    },
+    {
+      "source": "leaf:root:7",
+      "target": "entity:9f8e7d6c",
+      "kind": "mentions"
+    },
+    {
+      "source": "node:root:0+2",
+      "target": "leaf:root:0",
+      "kind": "unfolds"
+    },
+    {
+      "source": "node:root:0+2",
+      "target": "leaf:root:1",
+      "kind": "unfolds"
+    },
+    {
+      "source": "node:root:2+2",
+      "target": "leaf:root:2",
+      "kind": "unfolds"
+    },
+    {
+      "source": "node:root:2+2",
+      "target": "leaf:root:3",
+      "kind": "unfolds"
+    },
+    {
+      "source": "node:root:4+2",
+      "target": "leaf:root:4",
+      "kind": "unfolds"
+    },
+    {
+      "source": "node:root:4+2",
+      "target": "leaf:root:5",
+      "kind": "unfolds"
+    },
+    {
+      "source": "node:root:6+2",
+      "target": "leaf:root:6",
+      "kind": "unfolds"
+    },
+    {
+      "source": "node:root:6+2",
+      "target": "leaf:root:7",
+      "kind": "unfolds"
+    },
+    {
+      "source": "node:root:0+4",
+      "target": "node:root:0+2",
+      "kind": "summarizes"
+    },
+    {
+      "source": "node:root:0+4",
+      "target": "node:root:2+2",
+      "kind": "summarizes"
+    },
+    {
+      "source": "node:root:4+4",
+      "target": "node:root:4+2",
+      "kind": "summarizes"
+    },
+    {
+      "source": "node:root:4+4",
+      "target": "node:root:6+2",
+      "kind": "summarizes"
+    },
+    {
+      "source": "node:root:0+8",
+      "target": "node:root:0+4",
+      "kind": "summarizes"
+    },
+    {
+      "source": "node:root:0+8",
+      "target": "node:root:4+4",
+      "kind": "summarizes"
+    },
+    {
+      "source": "branch:root",
+      "target": "node:root:0+8",
+      "kind": "branch"
+    },
+    {
+      "source": "branch:root",
+      "target": "branch:obsidian-vault",
+      "kind": "branch"
+    },
+    {
+      "source": "leaf:obsidian-vault:0",
+      "target": "entity:reversible-memory",
+      "kind": "tagged"
+    },
+    {
+      "source": "leaf:obsidian-vault:0",
+      "target": "entity:optmem",
+      "kind": "tagged"
+    },
+    {
+      "source": "leaf:obsidian-vault:1",
+      "target": "entity:reversible-memory",
+      "kind": "tagged"
+    },
+    {
+      "source": "leaf:obsidian-vault:1",
+      "target": "entity:data-structures",
+      "kind": "tagged"
+    },
+    {
+      "source": "leaf:obsidian-vault:2",
+      "target": "entity:local-first",
+      "kind": "tagged"
+    },
+    {
+      "source": "leaf:obsidian-vault:2",
+      "target": "entity:storage",
+      "kind": "tagged"
+    },
+    {
+      "source": "leaf:obsidian-vault:3",
+      "target": "entity:context-budget",
+      "kind": "tagged"
+    },
+    {
+      "source": "leaf:obsidian-vault:3",
+      "target": "entity:sawtooth",
+      "kind": "tagged"
+    },
+    {
+      "source": "leaf:obsidian-vault:4",
+      "target": "entity:obsidian",
+      "kind": "tagged"
+    },
+    {
+      "source": "leaf:obsidian-vault:4",
+      "target": "entity:corpus-mode",
+      "kind": "tagged"
+    },
+    {
+      "source": "leaf:obsidian-vault:5",
+      "target": "entity:interoperability",
+      "kind": "tagged"
+    },
+    {
+      "source": "leaf:obsidian-vault:5",
+      "target": "entity:mcp",
+      "kind": "tagged"
+    },
+    {
+      "source": "node:obsidian-vault:0+2",
+      "target": "leaf:obsidian-vault:0",
+      "kind": "unfolds"
+    },
+    {
+      "source": "node:obsidian-vault:0+2",
+      "target": "leaf:obsidian-vault:1",
+      "kind": "unfolds"
+    },
+    {
+      "source": "node:obsidian-vault:2+2",
+      "target": "leaf:obsidian-vault:2",
+      "kind": "unfolds"
+    },
+    {
+      "source": "node:obsidian-vault:2+2",
+      "target": "leaf:obsidian-vault:3",
+      "kind": "unfolds"
+    },
+    {
+      "source": "node:obsidian-vault:4+2",
+      "target": "leaf:obsidian-vault:4",
+      "kind": "unfolds"
+    },
+    {
+      "source": "node:obsidian-vault:4+2",
+      "target": "leaf:obsidian-vault:5",
+      "kind": "unfolds"
+    },
+    {
+      "source": "node:obsidian-vault:0+4",
+      "target": "node:obsidian-vault:0+2",
+      "kind": "summarizes"
+    },
+    {
+      "source": "node:obsidian-vault:0+4",
+      "target": "node:obsidian-vault:2+2",
+      "kind": "summarizes"
+    },
+    {
+      "source": "branch:obsidian-vault",
+      "target": "node:obsidian-vault:0+4",
+      "kind": "branch"
+    },
+    {
+      "source": "branch:obsidian-vault",
+      "target": "node:obsidian-vault:4+2",
+      "kind": "branch"
+    },
+    {
+      "source": "branch:root",
+      "target": "branch:systems-lab",
+      "kind": "branch"
+    },
+    {
+      "source": "leaf:systems-lab:0",
+      "target": "entity:parallel-tend",
+      "kind": "tagged"
+    },
+    {
+      "source": "leaf:systems-lab:1",
+      "target": "entity:benchmarks",
+      "kind": "tagged"
+    },
+    {
+      "source": "leaf:systems-lab:2",
+      "target": "entity:local-first",
+      "kind": "tagged"
+    },
+    {
+      "source": "leaf:systems-lab:2",
+      "target": "entity:board-0310",
+      "kind": "mentions"
+    },
+    {
+      "source": "leaf:systems-lab:3",
+      "target": "entity:mcp",
+      "kind": "tagged"
+    },
+    {
+      "source": "leaf:systems-lab:3",
+      "target": "entity:reversible-memory",
+      "kind": "tagged"
+    },
+    {
+      "source": "leaf:systems-lab:3",
+      "target": "entity:5c4d3e2f",
+      "kind": "mentions"
+    },
+    {
+      "source": "node:systems-lab:0+2",
+      "target": "leaf:systems-lab:0",
+      "kind": "unfolds"
+    },
+    {
+      "source": "node:systems-lab:0+2",
+      "target": "leaf:systems-lab:1",
+      "kind": "unfolds"
+    },
+    {
+      "source": "node:systems-lab:2+2",
+      "target": "leaf:systems-lab:2",
+      "kind": "unfolds"
+    },
+    {
+      "source": "node:systems-lab:2+2",
+      "target": "leaf:systems-lab:3",
+      "kind": "unfolds"
+    },
+    {
+      "source": "node:systems-lab:0+4",
+      "target": "node:systems-lab:0+2",
+      "kind": "summarizes"
+    },
+    {
+      "source": "node:systems-lab:0+4",
+      "target": "node:systems-lab:2+2",
+      "kind": "summarizes"
+    },
+    {
+      "source": "branch:systems-lab",
+      "target": "node:systems-lab:0+4",
+      "kind": "branch"
+    },
+    {
+      "source": "leaf:root:0",
+      "target": "leaf:obsidian-vault:0",
+      "kind": "wikilink"
+    },
+    {
+      "source": "leaf:root:2",
+      "target": "leaf:obsidian-vault:3",
+      "kind": "wikilink"
+    },
+    {
+      "source": "leaf:root:6",
+      "target": "leaf:obsidian-vault:4",
+      "kind": "wikilink"
+    },
+    {
+      "source": "leaf:root:6",
+      "target": "entity:wikilinks",
+      "kind": "wikilink"
+    },
+    {
+      "source": "leaf:root:6",
+      "target": "leaf:obsidian-vault:5",
+      "kind": "wikilink"
+    },
+    {
+      "source": "leaf:obsidian-vault:0",
+      "target": "leaf:obsidian-vault:1",
+      "kind": "wikilink"
+    },
+    {
+      "source": "leaf:obsidian-vault:1",
+      "target": "leaf:obsidian-vault:0",
+      "kind": "wikilink"
+    },
+    {
+      "source": "leaf:obsidian-vault:1",
+      "target": "leaf:obsidian-vault:3",
+      "kind": "wikilink"
+    },
+    {
+      "source": "leaf:obsidian-vault:2",
+      "target": "leaf:obsidian-vault:4",
+      "kind": "wikilink"
+    },
+    {
+      "source": "leaf:obsidian-vault:3",
+      "target": "leaf:obsidian-vault:1",
+      "kind": "wikilink"
+    },
+    {
+      "source": "leaf:obsidian-vault:4",
+      "target": "leaf:obsidian-vault:2",
+      "kind": "wikilink"
+    },
+    {
+      "source": "leaf:obsidian-vault:5",
+      "target": "leaf:obsidian-vault:4",
+      "kind": "wikilink"
+    }
+  ]
+}
