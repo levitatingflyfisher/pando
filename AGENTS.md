@@ -1,33 +1,25 @@
 # AGENTS.md
 
-Architectural guide for contributors and AI agents working in `pando`.
+Architectural guide for contributors and AI agents working in `pando`. Read [README.md](README.md) for quickstart and command examples. Authority order: **reality > tests > code > comments > prose.**
 
-Authority order when sources disagree: reality > tests > code > comments > prose.
+## Philosophy & Canonical Architecture
 
-## Canonical Architecture ("One Thing For Everything")
+**Memory must stay reversible, auditable, and dependency-free.** Every compressed summary in Pando unfolds back to exact verbatim text stored in plain, human-readable JSONL files that survive any binary or tool change. Keeping `go.mod` strictly Go standard library means `pando` builds offline in seconds and carries zero supply-chain bloat.
 
-`pando` is a standalone, zero-dependency Go binary (standard library only) shipping two local-first engines:
+| Concern | Canonical Architecture | Location |
+|---|---|---|
+| **Reversible Memory writer** | Single canonical Go writer over plain-text append-only JSONL (`main/YYYY-MM-DD.jsonl` verbatim logs + `tree/YYYY-MM-DD.jsonl` power-of-two summary trees), synced at 0 drift with `openDaisugi/clients/go/pando/` | `internal/pando/` |
+| **Concurrency & durability** | `flock`-backed `WriterLease` (`move_proc.go`) for live writer coordination + concurrent-safe `CommitJob` (`build.go`) so tending never blocks or drops live appends | `internal/pando/move_proc.go`, `internal/pando/build.go` |
+| **Machine interface & offline fallback** | Structured `--json` RPC output across CLI commands + instant offline extractive fallback (`--profile extractive`) requiring zero remote LLM | `internal/pando/cli.go`, `cmd/pando/` |
+| **Willow shared CRDT rooms** | Pure-stdlib BFT hash-graph CRDT (`before(u)` quarantine, `--git`/`--http`/`--ssh`/`--dir` sync) with Meadowcap capabilities, path-prefix LWW pruning, causal-key E2EE, and 4 MiB opaque relay framing (`WLF1`) | `internal/willow/` |
+| **Connectors, data home & UI** | Lossless Obsidian Markdown sync, portable JSONL/MCP bridges, `DH-R-1` data-home resolution honoring `XDG_DATA_HOME`, and zero-CDN embedded graph UI (`pando ui`) | `internal/connectors/`, `internal/wardenhome/`, `web/graph/` |
 
-1. **Canonical Pando Reversible Memory (`internal/pando/`):**
-   - Go `pando` (`internal/pando/`) is the **ONE canonical writer** for Pando memory stores.
-   - Storage is plain, human-readable, append-only JSONL: daily verbatim transcripts in `main/YYYY-MM-DD.jsonl` and hierarchical power-of-two summary trees in `tree/YYYY-MM-DD.jsonl`.
-   - Kept at **0 drift** with `openDaisugi/clients/go/pando/` (same core package; sync changes across both repositories).
-   - **Concurrency & durability:** Background writers register via `flock`-backed `WriterLease` (`internal/pando/move_proc.go`), and summary commits use concurrent-safe `CommitJob` (`internal/pando/build.go`) so live appends never block or lose work.
-   - **Machine interface & fallback:** CLI commands support structured `--json` RPC output, and offline tending provides an instant extractive fallback (`--profile extractive`) requiring no remote LLM.
-2. **Willow Shared Team Rooms (`internal/willow/`):**
-   - Content-addressed BFT hash-graph CRDT rooms (`room.json`, `events/<id>.json`, `summaries/<id>.json`) with `before(u)` quarantine and four transports (`--git`, `--http`, `--ssh`, `--dir`).
-   - Pure-stdlib security primitives: Meadowcap capability chains (`meadowcap.go`), deterministic path-prefix LWW pruning (`prune.go`), causal-key E2EE (`e2ee.go`), and neutral 4 MiB opaque relay wire framing (`WLF1`, `opaque_wire.go`).
-3. **Connectors & Embedded UI (`internal/connectors/`, `web/graph/`):**
-   - Lossless Obsidian Markdown sync, portable JSONL/MCP bridges, and zero-CDN embedded graph UI (`pando ui`).
-4. **Data Home Resolution (`internal/wardenhome/`):**
-   - Unified `DH-R-1` data-home resolution honoring explicit `XDG_DATA_HOME`.
+## Non-Negotiables
 
-## Demolished Approaches (Never Re-Introduce)
-
-- **No `internal/pystr/` CPython quirk emulation**: Match spec-level behavior, not CPython string/parsing quirks.
-- **No `/proc` process scraping**: Writer liveness and exclusion use `flock` `WriterLease`, never `/proc` scans.
-- **No opaque binary databases**: Never replace `main/*.jsonl` or `tree/*.jsonl` with SQLite or binary blobs that break plain-text human inspection and `grep`/`git` composability.
-- **No third-party Go dependencies**: Keep `go.mod` strictly Go standard library only.
+- **Plain-text JSONL stays canonical.** Keep `main/*.jsonl` and `tree/*.jsonl` human-readable and `grep`/`git` friendly.
+- **Zero third-party Go dependencies.** Standard library only (`go.mod` contains no `require` blocks).
+- **Spec-level behavior in pure Go.** Match documented contract behavior cleanly using `flock`-backed `WriterLease` coordination.
+- **0 drift with `openDaisugi/clients/go/pando/`.** Sync `internal/pando/` changes across both repos.
 
 ## Verification Commands
 
@@ -37,9 +29,8 @@ go test -race -p 1 ./...
 go build -o pando ./cmd/pando
 ```
 
-## Working Rules & Hygiene
+## Hygiene
 
-- **TDD**: Write a failing test, fix, verify `go test -race -p 1 ./...` green, then commit.
-- **Zero private leaks**: Never commit home paths, private firewall terms, hostnames, Tailscale IPs, or personal identifiers.
-- **Midnight-UTC commits**: Set `GIT_AUTHOR_DATE` and `GIT_COMMITTER_DATE` to `YYYY-MM-01T00:00:00Z`. No AI attribution trailers.
-- **Default branch**: `master`.
+- **TDD:** failing test first, fix, `go test -race -p 1 ./...` green, then commit.
+- **Zero private leaks:** never commit home paths, private firewall terms, hostnames, Tailscale IPs, or personal identifiers.
+- **Commits:** `master` branch, midnight-UTC (`YYYY-MM-01T00:00:00Z`), zero AI attribution lines, zero Unicode em-dashes.
