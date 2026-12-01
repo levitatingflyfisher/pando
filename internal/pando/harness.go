@@ -14,7 +14,7 @@ import (
 
 // HookStore handles one hook event for the store in dir, as `daisugi
 // pando hook` does: a worker logs nothing and lists its session; a
-// transcript is read only under the O42 gate; a Turn event that is forged
+// transcript is read only under the O42 check; a Turn event that is forged
 // or crosses branches is dropped; a chat with a branch (its marker, or a
 // working dir in a branch's folder) is logged into that branch and sees
 // it, every other chat the store. It returns the text for standard output
@@ -46,7 +46,7 @@ func HookStore(ctx context.Context, dir string, ev HookEvent, getenv func(string
 		// under the user's home (from the password database, never
 		// $HOME)/.claude/projects, is read; anything else logs
 		// nothing. The path read is the one with its links resolved.
-		p, ok := ClaudeTranscript(gateHome(), ev)
+		p, ok := ClaudeTranscript(WardenHome(), ev)
 		if !ok {
 			return ""
 		}
@@ -140,8 +140,10 @@ func OpenHarness(cfg HarnessConfig) (*Harness, string, error) {
 	if cfg.Now == nil {
 		cfg.Now = time.Now
 	}
-	if strings.TrimSpace(cfg.Store) == "" {
+	if t := strings.TrimSpace(cfg.Store); t == "" {
 		return nil, NoStoreNotice, nil
+	} else if strings.EqualFold(t, "none") {
+		return nil, "", nil
 	}
 	if SkipOn(cfg.Getenv) {
 		return nil, WorkerNotice, nil
@@ -192,15 +194,24 @@ func (h *Harness) ownDir() string {
 	return d
 }
 
-// Context is the memory the run carries in every turn: its own view, and
-// for a child of a run at the root the parent's view after it. Each view
-// is at most ContextMax bytes. "" when the memory holds nothing yet.
+// Context is the memory the run carries in every turn (with LineAsk).
 func (h *Harness) Context() string {
-	own := viewText(h.ownDir())
+	return h.contextRendered(true)
+}
+
+// ContextData is the memory view data without LineAsk prompt instructions,
+// letting harnesses such as sprig decide explicitly whether to ask for
+// <pando-line> tags instead of stripping LineAsk back out.
+func (h *Harness) ContextData() string {
+	return h.contextRendered(false)
+}
+
+func (h *Harness) contextRendered(includeLineAsk bool) string {
+	own := viewText(h.ownDir(), includeLineAsk)
 	if h.parent == "" {
 		return own
 	}
-	par := viewText(h.parent)
+	par := viewText(h.parent, includeLineAsk)
 	if par == "" {
 		return own
 	}
@@ -216,8 +227,16 @@ func (h *Harness) Context() string {
 
 // viewText is the view text of a store or branch dir, bounded; "" for a
 // dir that holds no message or cannot be read.
-func viewText(dir string) string {
-	t, err := ViewContextOf(dir)
+func viewText(dir string, includeLineAsk bool) string {
+	var (
+		t   string
+		err error
+	)
+	if includeLineAsk {
+		t, err = ViewContextOf(dir)
+	} else {
+		t, err = ViewDataOf(dir)
+	}
 	if err != nil {
 		if !hasMain(dir) {
 			t = BranchLines(dir)

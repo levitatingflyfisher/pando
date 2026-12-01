@@ -18,11 +18,13 @@ import (
 const TurnEvent = "Turn"
 
 // TurnMsg is one message of a Turn event: "user" or "assistant", its text,
-// and when it was said, in Unix milliseconds (pi's own message time).
+// when it was said in Unix milliseconds, and an optional one-line self-summary
+// (Line) used as the level-0 Pando node without a model call when it fits.
 type TurnMsg struct {
 	Role string `json:"role"`
 	Text string `json:"text"`
 	AtMs int64  `json:"at_ms"`
+	Line string `json:"line,omitempty"`
 }
 
 // turnName is a harness or session name an act id can carry: no colon, no
@@ -134,7 +136,11 @@ func (c *Chat) LogTurn(ctx context.Context, ev HookEvent) (int, error) {
 		}
 		meta := Meta{Src: ev.Harness, Chat: ev.SessionID, Who: who, Tag: ev.Harness + " " + m.Role + where}
 		if kind == KindSteward {
-			meta.Line = ReplyLine(m.Text)
+			if l := strings.TrimSpace(cleanName(m.Line)); l != "" {
+				meta.Line = l
+			} else {
+				meta.Line = ReplyLine(m.Text)
+			}
 		}
 		fresh, err := c.AppendLive(ctx, Live{Kind: kind,
 			Text: fmt.Sprintf("%s %s%s: %s", ev.Harness, m.Role, where, m.Text),

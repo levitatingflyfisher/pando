@@ -12,6 +12,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/levitatingflyfisher/pando/internal/datahome"
 	"github.com/levitatingflyfisher/pando/internal/pandoskip"
 )
 
@@ -99,30 +100,35 @@ func SkipDirs(storeDir, home string, getenv func(string) string) []string {
 	if getenv == nil {
 		getenv = func(string) string { return "" }
 	}
-	state := getenv("XDG_STATE_HOME")
-	if state == "" && home != "" {
-		state = filepath.Join(home, ".local", "state")
+	seen := map[string]bool{}
+	var out []string
+	add := func(p string) {
+		if p == "" {
+			return
+		}
+		p = filepath.Clean(p)
+		if !seen[p] {
+			seen[p] = true
+			out = append(out, p)
+		}
 	}
-	out := []string{storeDir}
+	add(storeDir)
 	if d := getenv("COPPICE_DATA_DIR"); d != "" {
-		out = append(out, d)
+		add(d)
 	}
-	// The coppice data dir sits in the daisugi data home, which is
-	// <data>/pando/<store> above the store: the one this process was given,
-	// the XDG one and the old ~/.opendaisugi.
 	if storeDir != "" {
-		out = append(out, filepath.Join(filepath.Dir(filepath.Dir(storeDir)), "coppice"))
-	}
-	if x := getenv("XDG_DATA_HOME"); filepath.IsAbs(x) {
-		out = append(out, filepath.Join(x, "opendaisugi", "coppice"))
-	} else if home != "" {
-		out = append(out, filepath.Join(home, ".local", "share", "opendaisugi", "coppice"))
+		add(filepath.Join(filepath.Dir(filepath.Dir(storeDir)), "coppice"))
 	}
 	if home != "" {
-		out = append(out, filepath.Join(home, ".opendaisugi", "coppice"))
-	}
-	if state != "" {
-		out = append(out, filepath.Join(state, "coppice"))
+		for _, base := range datahome.Guarded(getenv, home) {
+			add(filepath.Join(base, "coppice"))
+		}
+		if datahome.Usable(getenv("XDG_DATA_HOME"), home) == "" {
+			add(filepath.Join(home, ".local", "share", "opendaisugi", "coppice"))
+		}
+		add(filepath.Join(datahome.StateDir(getenv, home), "coppice"))
+	} else if st := getenv("XDG_STATE_HOME"); filepath.IsAbs(st) {
+		add(filepath.Join(st, "coppice"))
 	}
 	return out
 }
@@ -243,23 +249,17 @@ func ReadHookEvent(in io.Reader) HookEvent {
 	return ev
 }
 
-// ViewContext is the text a SessionStart hook prints as context: the view
-// with a short note on the two tools. "" when the store holds no message.
-func (c *Chat) ViewContext() string {
+// ViewData renders the store's view, unbuilt tail, and branch lines without
+// appending prompt instructions such as LineAsk. "" when the store holds no
+// message and no branches.
+func (c *Chat) ViewData() string {
 	lines := BranchLines(c.cfg.Dir)
 	if c.Count() == 0 && lines == "" {
 		return ""
 	}
 	var b strings.Builder
-	if IsBranch(c.cfg.Dir) {
-		fmt.Fprintf(&b, "Pando memory: the view of the branch %s, the chats of this agent's own part of the tree. ", filepath.Base(c.cfg.Dir))
-	} else {
-		b.WriteString("Pando memory: the view of every chat the owner and the household had with any agent. ")
-	}
-	b.WriteString(ViewDataRule + " ")
-	b.WriteString("Each line is a node named first+count. Use the pando tools: recall(query) finds where a word was said, ")
-	b.WriteString("zoom(id, n) opens a node, date(id) gives the time, view() shows this again. ")
-	b.WriteString("Fine detail is near now; the past is coarse.\n\n")
+	viewHead(&b, c.cfg.Dir)
+	b.WriteString("\n\n")
 	b.WriteString(c.Render())
 	// Messages the view does not hold yet (their nodes wait for a model)
 	// are shown word for word, newest 20, so nothing said is out of sight.
@@ -276,11 +276,34 @@ func (c *Chat) ViewContext() string {
 		}
 	}
 	b.WriteString(lines)
+	return b.String()
+}
+
+// ViewContext is the text a SessionStart hook prints as context: ViewData
+// plus the LineAsk instruction. "" when the store holds no message.
+func (c *Chat) ViewContext() string {
+	data := c.ViewData()
+	if data == "" {
+		return ""
+	}
 	// Every harness that reads this view is asked for its own line:
 	// the Claude hook, and `daisugi pando context` for
 	// Hermes, pi and OpenCode.
-	b.WriteString("\n" + LineAsk + "\n")
-	return b.String()
+	return data + "\n" + LineAsk + "\n"
+}
+
+// viewHead is the first paragraph of a view of the store or branch in dir,
+// with no line break at its end.
+func viewHead(b *strings.Builder, dir string) {
+	if IsBranch(dir) {
+		fmt.Fprintf(b, "Pando memory: the view of the branch %s, the chats of this agent's own part of the tree. ", filepath.Base(dir))
+	} else {
+		b.WriteString("Pando memory: the view of every chat the owner and the household had with any agent. ")
+	}
+	b.WriteString(ViewDataRule + " ")
+	b.WriteString("Each line is a node named first+count. Use the pando tools: recall(query) finds where a word was said, ")
+	b.WriteString("zoom(id, n) opens a node, date(id) gives the time, view() shows this again. ")
+	b.WriteString("Fine detail is near now; the past is coarse.")
 }
 
 // SkipSession puts the session of a hook event on the skip list: its id and

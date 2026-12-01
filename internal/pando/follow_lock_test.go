@@ -13,15 +13,15 @@ import (
 )
 
 // lockProbe is a summarizer that, inside each model call and inside the
-// gate, tries to take the store the way a hook does. A model call can wait
+// admission, tries to take the store the way a hook does. A model call can wait
 // minutes for the shared graphics card; a hook waits 3 s. So follow must
-// hold no lock while the gate is asked or the model runs (96
+// hold no lock while admission is asked or the model runs (96
 // hooks on 13 Nov were turned away with "another process has this pando
 // store open").
 type lockProbe struct {
 	dir            string
 	calls, blocked atomic.Int32
-	gateBlocked    atomic.Int32
+	admitBlocked   atomic.Int32
 	during         func() // runs inside the call, once
 }
 
@@ -37,7 +37,7 @@ func (p *lockProbe) probe(n *atomic.Int32) {
 }
 
 func (p *lockProbe) Proceed(ctx context.Context) bool {
-	p.probe(&p.gateBlocked)
+	p.probe(&p.admitBlocked)
 	return true
 }
 
@@ -78,8 +78,8 @@ func TestFollowHoldsNoLockWhileTheModelRuns(t *testing.T) {
 	if n := p.blocked.Load(); n != 0 {
 		t.Fatalf("a hook was locked out during %d of %d model calls", n, p.calls.Load())
 	}
-	if n := p.gateBlocked.Load(); n != 0 {
-		t.Fatalf("a hook was locked out while the gate was asked (%d times)", n)
+	if n := p.admitBlocked.Load(); n != 0 {
+		t.Fatalf("a hook was locked out while admission was asked (%d times)", n)
 	}
 	c, err := OpenReadOnly(dir)
 	if err != nil || c.Pending() != 0 {

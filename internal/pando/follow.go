@@ -177,10 +177,24 @@ func (o *FollowOpts) fill() {
 }
 
 // OpenWait opens the store for writing, and waits up to wait for another
-// writer to let go.
+// writer to let go, honoring context cancellation.
 func OpenWait(ctx context.Context, cfg Config, wait time.Duration) (*Chat, error) {
+	if wait > 0 {
+		cfg.LockWait = wait
+	}
 	deadline := time.Now().Add(wait)
 	for {
+		if err := ctx.Err(); err != nil {
+			return nil, err
+		}
+		rem := time.Until(deadline)
+		if wait > 0 {
+			if rem <= 0 {
+				cfg.LockWait = time.Millisecond
+			} else {
+				cfg.LockWait = rem
+			}
+		}
 		c, err := Open(ctx, cfg)
 		if !errors.Is(err, ErrLocked) || !time.Now().Before(deadline) {
 			return c, err
@@ -251,7 +265,7 @@ func FollowOnce(ctx context.Context, o *FollowOpts) (added int, built, more bool
 	if o.Now().Before(o.retryAt) {
 		return added, false, true, nil
 	}
-	// Let go of the store before the gate and the model: a call can wait
+	// Let go of the store before the admission and the model: a call can wait
 	// minutes for the shared card, and a hook waits 3 s.
 	c.Close()
 	run := &tendRun{}
@@ -273,7 +287,7 @@ func FollowOnce(ctx context.Context, o *FollowOpts) (added int, built, more bool
 	if target != o.Dir && !more {
 		more = anyPendingSub(o.Dir)
 	}
-	if run.gated {
+	if run.held {
 		more = false // wait the interval: the card is someone else's for now
 	}
 	return added, run.built > 0, more, nil

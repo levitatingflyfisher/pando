@@ -2,15 +2,15 @@
 // data when no flag names a directory.
 //
 //  1. $OPENDAISUGI_HOME when it is usable (see Usable);
-//  2. else $XDG_DATA_HOME/opendaisugi when XDG_DATA_HOME is usable;
+//  2. else $XDG_DATA_HOME/opendaisugi when XDG_DATA_HOME is usable and
+//     ~/.opendaisugi does not exist;
 //  3. else ~/.opendaisugi.
 //
-// An explicit usable XDG_DATA_HOME is honored even when ~/.opendaisugi exists,
-// so cleanroom sandboxes and tests can isolate state via XDG_DATA_HOME.
-// coppice keeps its own rule (CoppiceDir). The warden guards every directory
-// the rule can pick (Guarded), with no exists check. Paths print as
-// pathlib prints them. The package imports nothing outside the standard
-// library, so every other package can use it.
+// An existing install keeps its directory (canonical DH-R-1 rule shared with
+// openDaisugi). coppice keeps its own rule (CoppiceDir). The warden guards
+// every directory the rule can pick (Guarded), with no exists check. Paths
+// print as pathlib prints them. The package imports nothing outside the
+// standard library, so every other package can use it.
 package datahome
 
 import (
@@ -40,18 +40,27 @@ func Usable(v, home string) string {
 }
 
 // Dir is data_home(env, home). getenv reads the environment, home is
-// Path.home() as pathlib prints it, and exists is retained for signature
-// compatibility with callers.
+// Path.home() as pathlib prints it, and exists is Path.exists.
 func Dir(getenv func(string) string, home string, exists func(string) bool) string {
-	_ = exists
 	h := clean(home)
 	if d := Usable(getenv("OPENDAISUGI_HOME"), h); d != "" {
 		return d
 	}
-	if x := Usable(getenv("XDG_DATA_HOME"), h); x != "" {
+	dot := join(h, LegacyName)
+	if x := Usable(getenv("XDG_DATA_HOME"), h); x != "" && !exists(dot) {
 		return join(x, "opendaisugi")
 	}
-	return join(h, LegacyName)
+	return dot
+}
+
+// StateDir is state_home(env, home): $XDG_STATE_HOME when usable, else
+// ~/.local/state.
+func StateDir(getenv func(string) string, home string) string {
+	h := clean(home)
+	if x := Usable(getenv("XDG_STATE_HOME"), h); x != "" {
+		return x
+	}
+	return join(join(h, ".local"), "state")
 }
 
 // CoppiceDir is the rule coppice uses for its data directory

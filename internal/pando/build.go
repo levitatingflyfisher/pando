@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"path/filepath"
+	"reflect"
 	"strings"
 	"sync"
 	"time"
@@ -159,12 +160,55 @@ func (c *Chat) Commit(j Job, text string) error {
 			c.wait = nil
 		}
 		text = finish(text, j.Limit)
-		if err := c.write(j.ID, text); err != nil {
+		if err := c.writeAt(0, j.ID, text); err != nil {
 			c.held = &heldLine{id: j.ID, text: text}
 			return err
 		}
 	}
 	return c.settle()
+}
+
+// CommitJob writes a completed model summary for j even if concurrent appends
+// or prioritization moved another node ahead of j.ID in c.pending while the
+// store lock was released during the model call. It verifies under lock that
+// j.ID is still pending, unbuilt, and backed by the exact same inputs before
+// committing, preventing both silent work discard and stale commits after a
+// store rewrite/move.
+func (c *Chat) CommitJob(j Job, text string) (bool, error) {
+	endW, berr := c.begin()
+	if berr != nil {
+		return false, berr
+	}
+	defer endW()
+	c.prioritize()
+	if _, built := c.nodes[j.ID]; built {
+		return false, c.settle()
+	}
+	idx := -1
+	for k, id := range c.pending {
+		if id == j.ID {
+			idx = k
+			break
+		}
+	}
+	if idx < 0 {
+		return false, c.settle()
+	}
+	fresh, _, needsModel, perr := c.prepare(j.ID)
+	if perr != nil || !needsModel || !reflect.DeepEqual(fresh, j) {
+		return false, c.settle()
+	}
+	if c.wait != nil && c.wait.id == j.ID {
+		c.wait = nil
+	}
+	text = finish(text, j.Limit)
+	if err := c.writeAt(idx, j.ID, text); err != nil {
+		if idx == 0 {
+			c.held = &heldLine{id: j.ID, text: text}
+		}
+		return false, err
+	}
+	return true, c.settle()
 }
 
 // FailErr records that the call for a job failed with err. Next hands the
@@ -214,6 +258,12 @@ func (c *Chat) settle() error {
 
 // write appends the front pending node to the tree file.
 func (c *Chat) write(id NodeID, text string) error {
+	return c.writeAt(0, id, text)
+}
+
+// writeAt appends c.pending[idx] (which must equal id) to the tree file and
+// removes it from c.pending.
+func (c *Chat) writeAt(idx int, id NodeID, text string) error {
 	text = keepText(text) // a model's line is cleaned as a message is (O42)
 	n := Node{L: id.L, I: id.I, Text: text, Size: len(text), H: c.headerOf(id)}
 	line, err := encodeLine(n)
@@ -226,7 +276,7 @@ func (c *Chat) write(id NodeID, text string) error {
 	}
 	c.nodes[id] = n
 	c.markWritten(id)
-	c.pending = c.pending[1:]
+	c.pending = append(c.pending[:idx], c.pending[idx+1:]...)
 	return nil
 }
 

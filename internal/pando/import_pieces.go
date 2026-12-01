@@ -167,16 +167,39 @@ func cliImportPieces(env CLIEnv, dir string, f cliFlags) int {
 			}
 		}
 	}
-	fmt.Fprintf(env.Out, "pieces: %d (new: %d)", len(msgs), len(fresh))
-	if len(fresh) > 0 {
-		fmt.Fprintf(env.Out, ", %s to %s", fresh[0].TS.Format("2006-01-02"), fresh[len(fresh)-1].TS.Format("2006-01-02"))
+	type piecesJSONResult struct {
+		Pieces  int    `json:"pieces"`
+		New     int    `json:"new"`
+		Logged  int    `json:"logged"`
+		Already int    `json:"already"`
+		Pending int    `json:"pending"`
+		DryRun  bool   `json:"dry_run"`
+		Target  string `json:"target"`
 	}
-	fmt.Fprintln(env.Out)
+	emitJSON := func(res piecesJSONResult) {
+		line, _ := encodeLine(res)
+		env.Out.Write(line)
+	}
+	if !f.asJSON {
+		fmt.Fprintf(env.Out, "pieces: %d (new: %d)", len(msgs), len(fresh))
+		if len(fresh) > 0 {
+			fmt.Fprintf(env.Out, ", %s to %s", fresh[0].TS.Format("2006-01-02"), fresh[len(fresh)-1].TS.Format("2006-01-02"))
+		}
+		fmt.Fprintln(env.Out)
+	}
 	if len(fresh) == 0 {
+		if f.asJSON {
+			emitJSON(piecesJSONResult{Pieces: len(msgs), New: 0, Already: len(msgs), DryRun: f.dry, Target: where})
+			return 0
+		}
 		fmt.Fprintln(env.Out, "nothing to import")
 		return 0
 	}
 	if f.dry {
+		if f.asJSON {
+			emitJSON(piecesJSONResult{Pieces: len(msgs), New: len(fresh), Already: len(msgs) - len(fresh), DryRun: true, Target: where})
+			return 0
+		}
 		long := 0
 		for _, m := range fresh {
 			if len(m.Text) > DefaultNodeBytes {
@@ -217,6 +240,18 @@ func cliImportPieces(env CLIEnv, dir string, f cliFlags) int {
 			fmt.Fprintf(env.Err, "import stopped after %s: %v\nRun it again: a piece in the log is not logged twice.\n", plural(logged, "message"), err)
 			return 1
 		}
+	}
+	if f.asJSON {
+		emitJSON(piecesJSONResult{
+			Pieces:  len(msgs),
+			New:     len(fresh),
+			Logged:  logged,
+			Already: len(msgs) - len(fresh),
+			Pending: c.Pending(),
+			DryRun:  false,
+			Target:  where,
+		})
+		return 0
 	}
 	fmt.Fprintf(env.Out, "logged: %s in %s\nnodes to build: %d. Run: daisugi pando tend\n", plural(logged, "message"), where, c.Pending())
 	return 0

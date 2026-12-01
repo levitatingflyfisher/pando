@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -66,7 +67,7 @@ var labelRe = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$`)
 func ValidLabel(label string) bool { return labelRe.MatchString(label) && label != ".." }
 
 // nestedWhy is why a branch name with a "/" is refused.
-const nestedWhy = "branches are one level deep: give one label, such as frontend or frontend.ui"
+const nestedWhy = "branches are one level deep: give one label, such as payments or payments.ui"
 
 // ParseBranch checks a branch name and returns it as its one label. It
 // refuses an empty name, a path with a "/" (branches are one level deep)
@@ -339,7 +340,7 @@ func SessionBranch(storeDir, marker, cwd string) string {
 // ---- the stores tend builds ----
 
 // SubStore is a branch of a store. Rel is how a command names it:
-// "branches/frontend/".
+// "branches/payments/".
 type SubStore struct {
 	Rel string
 	Dir string
@@ -416,6 +417,18 @@ type Scope struct {
 	Worker bool
 	Closed bool
 	Why    string // why it is closed, for a command line
+	// AsOf, when set, bounds the view and recall to the messages logged
+	// wholly before it (asof.go). The zero time is no bound.
+	AsOf time.Time
+	// Lookup serves zoom and date only (serve --lookup): the steward's live
+	// call, whose turn carries the view, opens lines and never searches.
+	Lookup bool
+	// LookupRecall adds recall to a Lookup server (serve --lookup
+	// --lookup-recall): a shape run that measures the steward with recall.
+	LookupRecall bool
+	// ZoomLog, when set, gets one JSON line per zoom or date call
+	// (LookupLogLine): where the call looked, never what it read.
+	ZoomLog io.Writer
 }
 
 // ScopeOf is the scope of a process with getenv over the store in

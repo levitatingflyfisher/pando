@@ -50,7 +50,7 @@ func cliEnv(t *testing.T, stdin string, vars map[string]string, argv ...string) 
 	t.Helper()
 	var out, errw strings.Builder
 	if h, ok := vars["HOME"]; ok {
-		useGateHome(t, h) // the gate takes its home from the password database
+		useWardenHome(t, h) // the transcript check takes its home from the password database
 	}
 	code := Run(argv, CLIEnv{Stdin: strings.NewReader(stdin), Out: &out, Err: &errw, Now: newClock().now, Getenv: envOf(vars), Home: vars["HOME"]})
 	return code, out.String(), errw.String()

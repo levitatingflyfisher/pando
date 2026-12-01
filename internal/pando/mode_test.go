@@ -148,7 +148,7 @@ func TestModelSummarizerSetModeIsRaceFree(t *testing.T) {
 func TestCorpusModeEndToEndAcrossTendTrialStatusAndHarness(t *testing.T) {
 	data := t.TempDir()
 	store := seedStore(t, data, "work",
-		"Chapter 1 defines the Reverse Lattice framework "+bigText(300),
+		"Chapter 1 defines the Reverse Payments framework "+bigText(300),
 		"Chapter 2 contrasts local sovereignty with central hubs "+bigText(300),
 	)
 	if err := SetStoreMode(store, ModeCorpus); err != nil {
@@ -186,7 +186,7 @@ func TestCorpusModeEndToEndAcrossTendTrialStatusAndHarness(t *testing.T) {
 					if n == 1 {
 						return strings.Repeat("y", 2000), CallUsage{Stop: "stop"}, nil
 					}
-					return "Reverse Lattice preserves named frameworks.", CallUsage{Stop: "stop"}, nil
+					return "Reverse Payments preserves named frameworks.", CallUsage{Stop: "stop"}, nil
 				},
 			}, nil
 		},

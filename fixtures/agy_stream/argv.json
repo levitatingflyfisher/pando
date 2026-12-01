@@ -1,0 +1,22 @@
+{
+ "model": "m-1",
+ "argv": [
+  "--disable-slash-commands",
+  "--settings={\"permissions\":{\"deny\":[\"read_file(*)\",\"write_file(*)\",\"read_url(*)\",\"execute_url(*)\",\"download_url(*)\",\"command(*)\",\"mcp(*)\"]}}",
+  "--input-format",
+  "stream-json",
+  "--output-format",
+  "stream-json",
+  "--model=m-1"
+ ],
+ "argv_no_model": [
+  "--disable-slash-commands",
+  "--settings={\"permissions\":{\"deny\":[\"read_file(*)\",\"write_file(*)\",\"read_url(*)\",\"execute_url(*)\",\"download_url(*)\",\"command(*)\",\"mcp(*)\"]}}",
+  "--input-format",
+  "stream-json",
+  "--output-format",
+  "stream-json"
+ ],
+ "held": true,
+ "held_reason": "agy is switched off: no recorded turn proves that agy denies its outward tools"
+}

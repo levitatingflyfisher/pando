@@ -2,10 +2,10 @@ package pando
 
 import (
 	"os"
-	"os/user"
 	"path/filepath"
-	"strconv"
 	"strings"
+
+	"github.com/levitatingflyfisher/pando/internal/wardenhome"
 )
 
 // O42 (security review, 14 Nov 2026): any process of the user could make Pando store a
@@ -96,35 +96,15 @@ func isFormat(r rune) bool {
 // it.
 func keepText(s string) string { return cleanText(strings.ToValidUTF8(s, "\uFFFD")) }
 
-// gateHome is the home the transcript gate trusts: the user's home from the
-// password database, never $HOME, which any process can set (security O42
-// review). A test swaps it.
-var gateHome = defaultGateHome
-
-// GateHome is the home every transcript gate and the public view's ~
+// WardenHome is the home the warden, every transcript check and the public view's ~
 // rewrite trust: the password database's, never $HOME (security O42 and
 // distill-pointers reviews). "" when there is none, which passes nothing.
-func GateHome() string { return gateHome() }
+// It lives in wardenhome, which the warden links too.
+func WardenHome() string { return wardenhome.Home() }
 
-// SwapGateHome points GateHome at f until the returned func restores it.
-// For tests only: no environment variable can change the gate's home.
-func SwapGateHome(f func() string) (restore func()) {
-	was := gateHome
-	gateHome = f
-	return func() { gateHome = was }
-}
-
-// defaultGateHome is the home of the user this process runs as, from the
-// password database by its uid, or "" when there is none; "" passes
-// nothing. user.LookupId, not user.Current: Current may fall back to $HOME
-// when the uid has no entry, and LookupId fails closed (security Low on O42).
-func defaultGateHome() string {
-	u, err := user.LookupId(strconv.Itoa(os.Getuid()))
-	if err != nil || !filepath.IsAbs(u.HomeDir) {
-		return ""
-	}
-	return u.HomeDir
-}
+// SwapWardenHome points WardenHome at f until the returned func restores it.
+// For tests only: no environment variable can change the warden's home.
+func SwapWardenHome(f func() string) (restore func()) { return wardenhome.Swap(f) }
 
 // ViewDataRule is the sentence of the view's frame that says what the view
 // is (the security ruling on O42): the trust sits with the reader.

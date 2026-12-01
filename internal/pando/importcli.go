@@ -49,6 +49,9 @@ func RunImport(dir string, skip []string, f ImportFlags, asJSON bool, out, errw 
 		fmt.Fprintln(errw, "import takes one of --dry-run, --pause, --resume and --status")
 		return 1
 	}
+	if f.From == SrcAgy {
+		return runImportAgy(dir, f, out, errw)
+	}
 	if f.From != "claude" && f.From != "codex" && f.From != "all" {
 		fmt.Fprintf(errw, "--from needs claude, codex or all, not %q\n", f.From)
 		return 1
@@ -157,4 +160,46 @@ type ImportStatus struct {
 // StatusOf is the status of a state.
 func StatusOf(s ImportState) ImportStatus {
 	return ImportStatus{State: s.Word(), Offered: s.Offered, Paused: s.Paused, Done: s.Done, Total: s.Total, Had: s.Had, Left: s.Left}
+}
+
+func runImportAgy(dir string, f ImportFlags, out, errw io.Writer) int {
+	var since time.Time
+	if f.Since != "" {
+		t, err := time.Parse("2006-01-02", f.Since)
+		if err != nil {
+			fmt.Fprintf(errw, "--since needs a date like 2026-03-01, not %q\n", f.Since)
+			return 1
+		}
+		since = t.UTC()
+	}
+	home, err := os.UserHomeDir()
+	if err != nil {
+		fmt.Fprintf(errw, "cannot find the home dir: %v\n", err)
+		return 1
+	}
+	src := &AgySource{Root: AgyBrainDir(home, os.Getenv)}
+	if f.Dry {
+		chats, msgs, err := src.ScanDry(context.Background(), since, LoadSkip(SkipListPath(dir)), hasActOf(dir))
+		if err != nil {
+			fmt.Fprintln(errw, err)
+			return 1
+		}
+		fmt.Fprintf(out, "agy: %s (%s)\n", plural(chats, "chat"), plural(msgs, "new message"))
+		fmt.Fprintln(out, "nothing was changed")
+		return 0
+	}
+	ctx := context.Background()
+	c, err := OpenWait(ctx, Config{Dir: dir}, 20*time.Second)
+	if err != nil {
+		fmt.Fprintln(errw, err)
+		return 1
+	}
+	defer c.Close()
+	n, err := src.Poll(ctx, c, since)
+	fmt.Fprintf(out, "agy: %d messages logged\n", n)
+	if err != nil {
+		fmt.Fprintln(errw, err)
+		return 1
+	}
+	return 0
 }

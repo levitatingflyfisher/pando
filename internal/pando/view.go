@@ -107,13 +107,80 @@ func flat(s string) string {
 
 var flatPipe = strings.NewReplacer("\r\n", " ", "\n", " ", "\r", " ", "|", "\u00a6")
 
+// extractivePreview builds an instant deterministic summary preview for an
+// unbuilt node from its header and boundary messages so view() and zoom()
+// never dead-end at Unbuilt while nightly LLM summarization is paused.
+func (c *Chat) extractivePreview(id NodeID) string {
+	first := id.First()
+	last := id.Last()
+	if first < 0 || first >= int64(len(c.msgs)) {
+		return ""
+	}
+	if last >= int64(len(c.msgs)) {
+		last = int64(len(c.msgs)) - 1
+	}
+	var parts []string
+	if h := c.headerOf(id); h != "" {
+		parts = append(parts, h)
+	}
+	if m, err := c.Message(first); err == nil {
+		snippet := strings.TrimSpace(flat(m.Text))
+		if len(snippet) > 180 {
+			snippet = clip(snippet, 180) + "..."
+		}
+		if snippet != "" {
+			parts = append(parts, snippet)
+		}
+	}
+	if last > first {
+		if m, err := c.Message(last); err == nil {
+			snippet := strings.TrimSpace(flat(m.Text))
+			if len(snippet) > 120 {
+				snippet = clip(snippet, 120) + "..."
+			}
+			if snippet != "" {
+				parts = append(parts, "-> "+snippet)
+			}
+		}
+	}
+	if len(parts) == 0 {
+		return ""
+	}
+	return "[preview] " + strings.Join(parts, " ")
+}
+
+// nodeText returns the shown summary for id, falling back to an instant
+// deterministic extractive preview for unbuilt nodes on healthy stores (while
+// preserving Unbuilt when a corrupted tree line was skipped on read).
+func (c *Chat) nodeText(id NodeID) string {
+	if n, ok := c.nodes[id]; ok {
+		return n.Shown()
+	}
+	if len(c.badTree) == 0 {
+		if prev := c.extractivePreview(id); prev != "" {
+			return prev
+		}
+	}
+	return Unbuilt
+}
+
 // line renders one view line: "id+n|text" and a newline.
 func (c *Chat) line(id NodeID) string {
-	text := Unbuilt
+	return id.Name() + "|" + flat(c.nodeText(id)) + "\n"
+}
+
+// zoomLine renders one child line for Zoom(id, n). When the child node is
+// built, it matches c.line(id) byte-for-byte. When the child is unbuilt, it
+// produces an instant deterministic extractive preview from the underlying
+// messages so logarithmic zoom never dead-ends at "(not summarized yet: zoom it)".
+func (c *Chat) zoomLine(id NodeID) string {
 	if n, ok := c.nodes[id]; ok {
-		text = n.Shown()
+		return id.Name() + "|" + flat(n.Shown()) + "\n"
 	}
-	return id.Name() + "|" + flat(text) + "\n"
+	if prev := c.extractivePreview(id); prev != "" {
+		return id.Name() + "|" + flat(prev) + "\n"
+	}
+	return c.line(id)
 }
 
 // ViewLine is one rendered view line: its node and its text, "id|text"
@@ -134,11 +201,7 @@ func (c *Chat) ViewText(esc func(string) string, skip int64) []ViewLine {
 		if skip >= 0 && id.L == 0 && id.I == skip {
 			continue
 		}
-		text := Unbuilt
-		if n, ok := c.nodes[id]; ok {
-			text = n.Shown()
-		}
-		out = append(out, ViewLine{ID: id, Text: id.Name() + "|" + esc(flat(text)) + "\n"})
+		out = append(out, ViewLine{ID: id, Text: id.Name() + "|" + esc(flat(c.nodeText(id))) + "\n"})
 	}
 	return out
 }
@@ -209,11 +272,7 @@ type ViewEntry struct {
 func (c *Chat) ViewEntries() []ViewEntry {
 	out := make([]ViewEntry, 0, len(c.view.Lines))
 	for _, id := range c.view.Lines {
-		text := Unbuilt
-		if n, ok := c.nodes[id]; ok {
-			text = n.Shown()
-		}
-		out = append(out, ViewEntry{ID: id, Text: flat(text)})
+		out = append(out, ViewEntry{ID: id, Text: flat(c.nodeText(id))})
 	}
 	return out
 }

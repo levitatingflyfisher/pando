@@ -22,7 +22,7 @@ func TestDirFollowsTheRule(t *testing.T) {
 		{"neither set", nil, false, home + "/.opendaisugi"},
 		{"OPENDAISUGI_HOME wins", map[string]string{"OPENDAISUGI_HOME": home + "/od", "XDG_DATA_HOME": home + "/x"}, true, home + "/od"},
 		{"xdg when the dot dir is absent", map[string]string{"XDG_DATA_HOME": home + "/x"}, false, home + "/x/opendaisugi"},
-		{"explicit xdg honored even when dot dir exists", map[string]string{"XDG_DATA_HOME": home + "/x"}, true, home + "/x/opendaisugi"},
+		{"an existing dot dir keeps working", map[string]string{"XDG_DATA_HOME": home + "/x"}, true, home + "/.opendaisugi"},
 		{"empty values count as unset", map[string]string{"OPENDAISUGI_HOME": "", "XDG_DATA_HOME": ""}, false, home + "/.opendaisugi"},
 		{"paths print as pathlib prints them", map[string]string{"XDG_DATA_HOME": home + "//x/"}, false, home + "/x/opendaisugi"},
 	}
@@ -123,5 +123,18 @@ func TestCoppiceDirKeepsOldCoppiceData(t *testing.T) {
 	x := map[string]string{"XDG_DATA_HOME": home + "/x"}
 	if got := CoppiceDir(envOf(x), home, Has); got != home+"/.opendaisugi" {
 		t.Fatalf("CoppiceDir = %q, want the old dir", got)
+	}
+}
+
+func TestStateDirFollowsXDG(t *testing.T) {
+	home := t.TempDir()
+	if got := StateDir(envOf(nil), home); got != home+"/.local/state" {
+		t.Fatalf("StateDir default = %q", got)
+	}
+	if got := StateDir(envOf(map[string]string{"XDG_STATE_HOME": home + "/st"}), home); got != home+"/st" {
+		t.Fatalf("StateDir xdg = %q", got)
+	}
+	if got := StateDir(envOf(map[string]string{"XDG_STATE_HOME": "rel"}), home); got != home+"/.local/state" {
+		t.Fatalf("StateDir relative = %q", got)
 	}
 }

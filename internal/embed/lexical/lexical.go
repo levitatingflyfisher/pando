@@ -1,17 +1,15 @@
 // Package lexical is the zero-model matcher of ADR-0019: signed feature
 // hashing over unigrams. It needs no model file and no network.
 //
-// It is _search._LexicalEmbedder of the Python oracle, byte for byte:
-// Python's str.lower(), ASCII [a-z0-9_]+ runs, the same stopwords, an
-// 8-byte BLAKE2b per token, a bucket and a sign from that hash, and the
-// square root of the term count.
+// It matches _search._LexicalEmbedder of the Python oracle: lowercased text,
+// ASCII [a-z0-9_]+ runs, the same stopwords, an 8-byte BLAKE2b per token, a
+// bucket and a sign from that hash, and the square root of the term count.
 package lexical
 
 import (
 	"encoding/binary"
 	"math"
-
-	"github.com/levitatingflyfisher/pando/internal/pystr"
+	"strings"
 )
 
 const (
@@ -42,7 +40,7 @@ func isWordByte(c byte) bool {
 
 // Tokens is the token list of one text, stopwords dropped, in order.
 func Tokens(text string) []string {
-	s := pystr.Lower(text)
+	s := strings.ToLower(text)
 	var out []string
 	for i := 0; i < len(s); {
 		if !isWordByte(s[i]) {

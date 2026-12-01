@@ -5,6 +5,8 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"sync"
+	"time"
 
 	"github.com/levitatingflyfisher/pando/internal/pandoskip"
 )
@@ -63,8 +65,35 @@ func AppendSkip(path string, ids ...string) error {
 // SkipSet is the set of ids on the skip list.
 type SkipSet map[string]bool
 
-// LoadSkip reads the list. A missing or unreadable file is an empty set.
+type skipCacheEntry struct {
+	modTime time.Time
+	size    int64
+	set     SkipSet
+}
+
+var skipCache = struct {
+	mu      sync.RWMutex
+	entries map[string]skipCacheEntry
+}{entries: map[string]skipCacheEntry{}}
+
+// LoadSkip reads the list, caching parsed contents by (mtime, size) so
+// repeated transcript polls avoid re-reading skip.sessions on every file.
+// A missing or unreadable file is an empty set.
 func LoadSkip(path string) SkipSet {
+	st, err := os.Stat(path)
+	if err != nil {
+		skipCache.mu.Lock()
+		delete(skipCache.entries, path)
+		skipCache.mu.Unlock()
+		return SkipSet{}
+	}
+	skipCache.mu.RLock()
+	if ent, ok := skipCache.entries[path]; ok && ent.size == st.Size() && ent.modTime.Equal(st.ModTime()) {
+		skipCache.mu.RUnlock()
+		return ent.set
+	}
+	skipCache.mu.RUnlock()
+
 	set := SkipSet{}
 	f, err := os.Open(path)
 	if err != nil {
@@ -78,6 +107,9 @@ func LoadSkip(path string) SkipSet {
 			set[t] = true
 		}
 	}
+	skipCache.mu.Lock()
+	skipCache.entries[path] = skipCacheEntry{modTime: st.ModTime(), size: st.Size(), set: set}
+	skipCache.mu.Unlock()
 	return set
 }
 

@@ -131,6 +131,11 @@ type Config struct {
 	// SplitBytes caps one message; a longer text is logged as several
 	// messages in a row. It defaults to 32 KiB.
 	SplitBytes int
+	// LockWait overrides the default lock wait duration when > 0.
+	LockWait time.Duration
+	// SegIndex enables writing optional 32-byte fixed-stride .jsonl.idx
+	// sidecar tail indexes alongside main/*.jsonl appends for O(1) tail reads.
+	SegIndex bool
 
 	// writeFile replaces a file atomically. Tests inject a failing one;
 	// nil means writeAtomic.
@@ -427,7 +432,7 @@ func open(ctx context.Context, cfg Config) (*Chat, error) {
 	// File modes are tightened under the lock, on the first load
 	// (reload): another writer may be renaming a temp file meanwhile.
 	c := &Chat{cfg: cfg, writable: true, sig: neverLoaded}
-	end, err := c.begin()
+	end, err := c.beginCtx(ctx, cfg.LockWait)
 	if err != nil {
 		return nil, err
 	}
@@ -1111,7 +1116,23 @@ func (c *Chat) appendMeta(ctx context.Context, kind, text string, date time.Time
 		if err == nil {
 			var off int64
 			if off, err = appendLine(path, line); err == nil {
-				c.msgs = append(c.msgs, msgRef{file: path, off: off, n: len(line) - 1, date: stamp, past: kind == KindPast})
+				rawLen := len(line) - 1
+				if c.cfg.SegIndex {
+					var flags uint32
+					if kind == KindPast {
+						flags |= SegFlagPast
+					}
+					// Best-effort 32-byte sidecar tail index append; any error or
+					// staleness is detected in O(1) and falls back cleanly to JSONL.
+					_ = AppendSegIndex(path, SegIndexEntry{
+						MsgID:   i,
+						Offset:  off,
+						Length:  uint32(rawLen),
+						Flags:   flags,
+						LineCRC: SegLineCRC(line[:rawLen]),
+					})
+				}
+				c.msgs = append(c.msgs, msgRef{file: path, off: off, n: rawLen, date: stamp, past: kind == KindPast})
 				if m.Act != "" {
 					if c.acts == nil {
 						c.acts = map[string][]int64{}
@@ -1306,5 +1327,5 @@ func (c *Chat) zoomText(id, n int64) (text string, notNode bool, err error) {
 		return cleanText(m.Text), false, nil
 	}
 	l, r := node.Children()
-	return c.line(l) + c.line(r), false, nil
+	return c.zoomLine(l) + c.zoomLine(r), false, nil
 }

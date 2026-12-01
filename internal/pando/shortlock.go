@@ -1,6 +1,7 @@
 package pando
 
 import (
+	"context"
 	"errors"
 	"fmt"
 	"os"
@@ -38,6 +39,10 @@ var errNotWritable = errors.New("pando: the chat is not open for writing")
 // it since this chat last saw it. Call the returned end when the write is
 // done.
 func (c *Chat) begin() (end func(), err error) {
+	return c.beginCtx(context.Background(), c.cfg.LockWait)
+}
+
+func (c *Chat) beginCtx(ctx context.Context, wait time.Duration) (end func(), err error) {
 	if c.readOnly || !c.writable {
 		return nil, errNotWritable
 	}
@@ -45,7 +50,7 @@ func (c *Chat) begin() (end func(), err error) {
 		c.depth++
 		return c.end, nil
 	}
-	if err := c.acquire(); err != nil {
+	if err := c.acquireCtx(ctx, wait); err != nil {
 		return nil, err
 	}
 	c.depth = 1
@@ -70,10 +75,17 @@ func (c *Chat) end() {
 	}
 }
 
-// acquire takes the lock file, waiting up to LockWait.
-func (c *Chat) acquire() error {
-	deadline := time.Now().Add(LockWait)
+// acquireCtx takes the lock file, waiting up to wait (or LockWait when <= 0)
+// and aborting immediately if ctx is cancelled.
+func (c *Chat) acquireCtx(ctx context.Context, wait time.Duration) error {
+	if wait <= 0 {
+		wait = LockWait
+	}
+	deadline := time.Now().Add(wait)
 	for {
+		if err := ctx.Err(); err != nil {
+			return err
+		}
 		f, err := lockDir(filepath.Join(c.cfg.Dir, "lock"))
 		if err == nil {
 			c.lock = f
@@ -82,7 +94,13 @@ func (c *Chat) acquire() error {
 		if !errors.Is(err, ErrLocked) || !time.Now().Before(deadline) {
 			return err
 		}
-		time.Sleep(lockPoll)
+		timer := time.NewTimer(lockPoll)
+		select {
+		case <-ctx.Done():
+			timer.Stop()
+			return ctx.Err()
+		case <-timer.C:
+		}
 	}
 }
 

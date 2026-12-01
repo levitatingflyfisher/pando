@@ -12,20 +12,20 @@ import (
 )
 
 // The one-time move from the old shape to flat branches.
-// The old shape had branches inside branches (<store>/branches/frontend/
+// The old shape had branches inside branches (<store>/branches/payments/
 // branches/ui/), worker transcripts in children/ at any level, and a
 // session map, branch.sessions. Flatten moves a nested branch whole to the
-// top as one label (frontend/ui becomes frontend.ui): nothing in it is
+// top as one label (payments/ui becomes payments.ui): nothing in it is
 // renumbered or written again. children/ and the session maps go aside to
 // <store>/attic-<date>/, never deleted. A branch's folder comes from its
 // dir routes in the old map when they name exactly one folder.
 
 // flatMove is one nested branch to move.
 type flatMove struct {
-	oldPath string // the old branch path, frontend/ui
+	oldPath string // the old branch path, payments/ui
 	oldRel  string // where it was, from the store
 	cur     string // where it is when its turn comes (its parent moved first)
-	name    string // its new label, frontend.ui
+	name    string // its new label, payments.ui
 }
 
 // flatPlan is what flatten will do to one store.

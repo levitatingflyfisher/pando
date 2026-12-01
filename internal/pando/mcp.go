@@ -61,10 +61,10 @@ const DateDescription = "When message id was logged, in UTC."
 const RecallDescription = "Find where a word or a topic was said: give a query. You get node ids with a score and one line each, best first. Then zoom into an id to read it. k is how many (default 8, at most 32)."
 
 // RecallBranchText is what the recall tool says about branches.
-const RecallBranchText = " A hit in a branch below has an id like frontend:12+4: zoom it with branch frontend, id 12 and n 4."
+const RecallBranchText = " A hit in a branch below has an id like payments:12+4: zoom it with branch payments, id 12 and n 4."
 
 // ZoomBranchText is what the zoom and date tools say about branches.
-const ZoomBranchText = " Give branch, a label such as frontend, to read inside a branch; the id is then in that branch."
+const ZoomBranchText = " Give branch, a label such as payments, to read inside a branch; the id is then in that branch."
 
 var (
 	intProp = map[string]any{"type": "integer"}
@@ -165,7 +165,7 @@ func ToolRecallScope(sc Scope, args map[string]any) (string, error) {
 			return "", err
 		}
 	}
-	hits, seen, err := RecallTreeSearched(sc.Dir, q, int(min(max(k, 1), RecallMax)))
+	hits, seen, err := recallTree(sc.Dir, q, int(min(max(k, 1), RecallMax)), sc.AsOf)
 	if err != nil {
 		return "", err
 	}
@@ -181,10 +181,18 @@ func ToolRecallScope(sc Scope, args map[string]any) (string, error) {
 }
 
 // ToolViewScope answers the view tool: the scope's own view, with a line
-// for each live branch right below it.
+// for each live branch right below it. A scope with AsOf gets the view as
+// of that time (viewAsOf).
 func ToolViewScope(sc Scope, _ map[string]any) (string, error) {
 	if sc.Closed {
 		return "", errors.New(sc.Why)
+	}
+	if !sc.AsOf.IsZero() {
+		t, err := viewAsOf(sc.Dir, sc.AsOf)
+		if err != nil || t != "" {
+			return t, err
+		}
+		return "The memory holds no message logged before " + asOfStamp(sc.AsOf) + ".", nil
 	}
 	t := ""
 	if hasMain(sc.Dir) {
@@ -362,7 +370,13 @@ func mcpHandle(sc *Scope, raw []byte) ([]byte, bool) {
 		if sc.Closed {
 			return RPCReply(req.ID, map[string]any{"tools": []any{}}), true // closed: see ServeMCPClosed
 		}
-		return RPCReply(req.ID, map[string]any{"tools": ScopeTools(sc.Worker)}), true
+		tools := ScopeTools(sc.Worker)
+		if sc.Lookup && sc.LookupRecall {
+			tools = tools[:3]
+		} else if sc.Lookup {
+			tools = tools[:2]
+		}
+		return RPCReply(req.ID, map[string]any{"tools": tools}), true
 	case "tools/call":
 		if sc.Closed {
 			why := sc.Why
@@ -391,6 +405,10 @@ func mcpHandle(sc *Scope, raw []byte) ([]byte, bool) {
 			text, err = ToolZoomScope(*sc, p.Arguments)
 		case p.Name == "date":
 			text, err = ToolDateScope(*sc, p.Arguments)
+		case sc.Lookup && sc.LookupRecall && p.Name != "zoom" && p.Name != "date" && p.Name != "recall":
+			return RPCError(req.ID, -32601, fmt.Sprintf("no tool named %q. The tools are zoom, date, recall.", p.Name)), true
+		case sc.Lookup && !sc.LookupRecall && p.Name != "zoom" && p.Name != "date":
+			return RPCError(req.ID, -32601, fmt.Sprintf("no tool named %q. The tools are zoom, date.", p.Name)), true
 		case p.Name == "recall":
 			text, err = ToolRecallScope(*sc, p.Arguments)
 		case p.Name == "view" && !sc.Worker:
@@ -406,6 +424,13 @@ func mcpHandle(sc *Scope, raw []byte) ([]byte, bool) {
 		if isErr {
 			text = err.Error()
 		}
+		if sc.ZoomLog != nil && (p.Name == "zoom" || p.Name == "date") {
+			// A call the log cannot hold is an error answer, so a shape
+			// score never misses a look in silence.
+			if werr := writeLookupLog(sc.ZoomLog, p.Name, p.Arguments, !isErr); werr != nil {
+				text, isErr = "the zoom log could not be written: "+werr.Error(), true
+			}
+		}
 		return RPCReply(req.ID, map[string]any{
 			"content": []any{map[string]any{"type": "text", "text": text}}, "isError": isErr,
 		}), true
@@ -415,4 +440,48 @@ func mcpHandle(sc *Scope, raw []byte) ([]byte, bool) {
 		}
 		return RPCError(req.ID, -32601, "method not found: "+req.Method), true
 	}
+}
+
+// LookupLogLine is one line of a lookup server's zoom log: where a zoom or
+// date call looked, and whether it answered. It holds no message text.
+type LookupLogLine struct {
+	Tool   string `json:"tool"`
+	ID     *int64 `json:"id,omitempty"`
+	N      *int64 `json:"n,omitempty"`
+	Offset *int64 `json:"offset,omitempty"`
+	Size   *int64 `json:"size,omitempty"`
+	Branch string `json:"branch,omitempty"`
+	OK     bool   `json:"ok"`
+}
+
+// writeLookupLog writes one LookupLogLine for a call, in one write.
+func writeLookupLog(w io.Writer, tool string, args map[string]any, ok bool) error {
+	num := func(k string) *int64 {
+		if _, there := args[k]; !there {
+			return nil
+		}
+		n, err := IntArg(args, k)
+		if err != nil {
+			return nil
+		}
+		return &n
+	}
+	l := LookupLogLine{Tool: tool, ID: num("id"), N: num("n"), Offset: num("offset"), Size: num("size"), OK: ok}
+	if b, isStr := args["branch"].(string); isStr {
+		l.Branch = clipLogBranch(b)
+	}
+	b, err := json.Marshal(l)
+	if err != nil {
+		return err
+	}
+	_, err = w.Write(append(b, '\n'))
+	return err
+}
+
+// clipLogBranch keeps a logged branch name short: it is a name, not text.
+func clipLogBranch(b string) string {
+	if len(b) > 128 {
+		return b[:128]
+	}
+	return b
 }

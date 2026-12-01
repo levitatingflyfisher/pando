@@ -33,7 +33,7 @@ type LongOpts struct {
 	// node may take its re-asks past it.
 	MaxCalls int
 	// CardWait is how long to wait in the queue for the card before each
-	// call. 0 only looks (the gate).
+	// call. 0 only looks (the admission).
 	CardWait time.Duration
 	Now      func() time.Time
 	// LockWait is how long to wait for another writer of a store. It
@@ -74,6 +74,9 @@ func TendLong(ctx context.Context, o LongOpts) (LongResult, error) {
 	if o.LockWait <= 0 {
 		o.LockWait = 20 * time.Second
 	}
+	if lease, lerr := AcquireWriterLease(o.Dir, "pando tend"); lerr == nil {
+		defer lease.Close()
+	}
 	var res LongResult
 	// A long run waits on the same node for a model server that is loading
 	// or restarting: that is not a failure of the model.
@@ -94,22 +97,43 @@ stores:
 		if o.Keep != nil {
 			run.keep = func(j Job, line string) { o.Keep(rel, j, line) }
 		}
-		open := func() (*Chat, error) { return OpenWait(ctx, Config{Dir: ss.Dir, Now: o.Now}, o.LockWait) }
-		for {
+		c, openErr := OpenWait(ctx, Config{Dir: ss.Dir, Now: o.Now}, o.LockWait)
+		if openErr != nil {
 			if ctx.Err() != nil {
 				res.Stopped = "stopped before the end"
 				break stores
 			}
-			if o.MaxCalls > 0 && run.spent >= o.MaxCalls {
-				res.Stopped = fmt.Sprintf("the cap of %d model calls", o.MaxCalls)
+			if errors.Is(openErr, ErrLocked) {
+				locked++
+				continue stores
+			}
+			res.Failed++
+			fails++
+			if fails >= longFailStop {
+				res.Stopped = fmt.Sprintf("the model failed %d times in a row: %s", fails, clipErr(openErr))
 				break stores
 			}
-			more, err := tendOne(ctx, open, o.S, run)
-			if run.gated {
+			continue stores
+		}
+		for {
+			if ctx.Err() != nil {
+				res.Stopped = "stopped before the end"
+				c.Close()
+				break stores
+			}
+			if o.MaxCalls > 0 && run.spent >= o.MaxCalls {
+				res.Stopped = fmt.Sprintf("the cap of %d model calls", o.MaxCalls)
+				c.Close()
+				break stores
+			}
+			more, err := tendOneChat(ctx, c, o.S, run)
+			if run.held {
 				res.Stopped = fmt.Sprintf("the card stayed busy for %s", o.CardWait)
+				c.Close()
 				break stores
 			}
 			if err != nil {
+				c.Close()
 				if ctx.Err() != nil {
 					res.Stopped = "stopped before the end"
 					break stores
@@ -131,9 +155,11 @@ stores:
 			fails = 0
 			if run.calls >= ClipStopAfter && run.clipped == run.calls {
 				res.Stopped = ErrAllClipped.Error()
+				c.Close()
 				break stores
 			}
 			if !more {
+				c.Close()
 				continue stores
 			}
 		}
@@ -227,7 +253,13 @@ func tendLongWorkers(ctx context.Context, o LongOpts, stores []SubStore) LongRes
 			defer wg.Done()
 			for ss := range storeCh {
 				rel := ss.Rel
-				open := func() (*Chat, error) { return OpenWait(runCtx, Config{Dir: ss.Dir, Now: safeNow}, o.LockWait) }
+				var chat *Chat
+				closeChat := func() {
+					if chat != nil {
+						chat.Close()
+						chat = nil
+					}
+				}
 				for {
 					stateMu.Lock()
 					for {
@@ -237,10 +269,12 @@ func tendLongWorkers(ctx context.Context, o LongOpts, stores []SubStore) LongRes
 							}
 							cancelRun()
 							stateMu.Unlock()
+							closeChat()
 							return
 						}
 						if stopped != "" || runCtx.Err() != nil {
 							stateMu.Unlock()
+							closeChat()
 							return
 						}
 						if o.MaxCalls > 0 {
@@ -249,6 +283,7 @@ func tendLongWorkers(ctx context.Context, o LongOpts, stores []SubStore) LongRes
 								cancelRun()
 								cond.Broadcast()
 								stateMu.Unlock()
+								closeChat()
 								return
 							}
 							if currentSpent()+inflight >= o.MaxCalls {
@@ -283,7 +318,19 @@ func tendLongWorkers(ctx context.Context, o LongOpts, stores []SubStore) LongRes
 						}
 					}
 
-					more, err := tendOne(runCtx, open, o.S, local)
+					var (
+						more bool
+						err  error
+					)
+					if chat == nil {
+						chat, err = OpenWait(runCtx, Config{Dir: ss.Dir, Now: safeNow}, o.LockWait)
+					}
+					if err == nil {
+						more, err = tendOneChat(runCtx, chat, o.S, local)
+					}
+					if err != nil || !more || local.held {
+						closeChat()
+					}
 
 					stateMu.Lock()
 					inflight--
@@ -296,7 +343,7 @@ func tendLongWorkers(ctx context.Context, o LongOpts, stores []SubStore) LongRes
 					stopAll := false
 					nextStore := false
 					switch {
-					case local.gated:
+					case local.held:
 						if stopped == "" {
 							stopped = fmt.Sprintf("the card stayed busy for %s", o.CardWait)
 						}

@@ -154,7 +154,7 @@ func TestContextVerbPrintsNothingForAnEmptyStore(t *testing.T) {
 func skipCLI(t *testing.T, stdin string, env map[string]string, home string, argv ...string) (int, string) {
 	t.Helper()
 	var out, errw strings.Builder
-	useGateHome(t, home) // the gate takes its home from the password database
+	useWardenHome(t, home) // the transcript check takes its home from the password database
 	code := Run(argv, CLIEnv{Stdin: strings.NewReader(stdin), Out: &out, Err: &errw, Now: newClock().now, Home: home,
 		Getenv: func(k string) string { return env[k] }})
 	return code, out.String()

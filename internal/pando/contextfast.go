@@ -28,10 +28,27 @@ func ViewContextOf(dir string) (string, error) {
 	return c.ViewContext(), nil
 }
 
+// ViewDataOf is Chat.ViewData for the store in dir (view + unbuilt tail +
+// branch lines, without prompt instructions such as LineAsk).
+func ViewDataOf(dir string) (string, error) {
+	if text, ok := viewContextFastMode(dir, false); ok {
+		return text, nil
+	}
+	c, err := OpenReadOnly(dir)
+	if err != nil {
+		return "", err
+	}
+	return c.ViewData(), nil
+}
+
 // contextTail is how many of the newest messages the view text can name.
 const contextTail = 20
 
 func viewContextFast(dir string) (string, bool) {
+	return viewContextFastMode(dir, true)
+}
+
+func viewContextFastMode(dir string, includeLineAsk bool) (string, bool) {
 	cfg := Config{Dir: dir}
 	cfg.fill()
 	if _, err := os.Stat(dir); err != nil || storeLinks(dir) != nil {
@@ -46,11 +63,20 @@ func viewContextFast(dir string) (string, bool) {
 	if err != nil || len(files) == 0 {
 		return "", false
 	}
-	// Count the lines of every file without decoding them.
+	// Count the lines of every file: O(1) via 32-byte sidecar .idx when fresh
+	// and CRC32C-verified, falling back transparently to countLines scan.
 	counts := make([]int64, len(files))
+	indexed := make([]bool, len(files))
 	var total int64
 	for k, f := range files {
-		n, err := countLines(filepath.Join(c.mainDir(), f))
+		p := filepath.Join(c.mainDir(), f)
+		if n, ok := InspectSegIndex(p); ok {
+			counts[k] = n
+			indexed[k] = true
+			total += n
+			continue
+		}
+		n, err := countLines(p)
 		if err != nil {
 			return "", false
 		}
@@ -70,6 +96,39 @@ func viewContextFast(dir string) (string, bool) {
 	next := total
 	for k := len(files) - 1; k >= 0 && next > total-want; k-- {
 		path := filepath.Join(c.mainDir(), files[k])
+		need := next - (total - want)
+		if need > counts[k] {
+			need = counts[k]
+		}
+		// O(1) ReadAt fast-path via verified 32-byte sidecar index.
+		if indexed[k] {
+			if tail, idxCount, ok := ReadTailIndexed(path, int(need)); ok && idxCount == counts[k] {
+				matched := true
+				for j := len(tail) - 1; j >= 0 && next > total-want; j-- {
+					var m Message
+					if json.Unmarshal(tail[j].Raw, &m) != nil {
+						matched = false
+						break
+					}
+					next--
+					if m.I != next {
+						return "", false
+					}
+					m.Kind = normKind(m.Kind)
+					refs[next] = msgRef{
+						file: path,
+						off:  tail[j].Entry.Offset,
+						n:    int(tail[j].Entry.Length),
+						date: m.Date,
+						past: m.Kind == KindPast,
+					}
+				}
+				if matched {
+					continue
+				}
+				return "", false
+			}
+		}
 		data, err := readFile(path)
 		if err != nil {
 			return "", false
@@ -111,7 +170,10 @@ func viewContextFast(dir string) (string, bool) {
 	if err := c.applyView(vf); err != nil {
 		return "", false
 	}
-	return c.ViewContext(), true
+	if includeLineAsk {
+		return c.ViewContext(), true
+	}
+	return c.ViewData(), true
 }
 
 // countLines is the number of whole lines (ending in a newline) in a file.

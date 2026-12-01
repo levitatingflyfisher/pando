@@ -8,10 +8,12 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"os/signal"
 	"path/filepath"
 	"slices"
 	"strconv"
 	"strings"
+	"syscall"
 	"time"
 )
 
@@ -29,6 +31,9 @@ type CLIEnv struct {
 	// NewSummarizer builds the model behind tend and import. profile is the
 	// agent profile's name, or "" for the default.
 	NewSummarizer func(profile string) (Summarizer, error)
+	// NewSummarizerIn, when set, builds the model using config.yaml under
+	// dataDir (honoring --data-dir). Falls back to NewSummarizer when nil.
+	NewSummarizerIn func(dataDir, profile string) (Summarizer, error)
 	// Now is the clock. It defaults to time.Now.
 	Now func() time.Time
 	// HermesSource builds the source that reads the Hermes profiles; name ""
@@ -49,7 +54,7 @@ Options:
   --store NAME     The store: work (the default) or home, or any a-z0-9- name.
   --data-dir DIR   The data home that holds pando/<store>.
   --json           Print JSON where the command has a list or a record.
-  --branch NAME    Read inside a branch of the store (frontend). Branches are
+  --branch NAME    Read inside a branch of the store (payments). Branches are
                    one level deep.
   -q, --quiet      With tend: do not print a line for each node built.
   --help           Show this message and exit.
@@ -104,16 +109,24 @@ Commands:
   pending  Count the nodes that wait, in the store and each branch, and the
            leaves and parents the model would be asked for now. It reads
            the store only and prints counts only.
-  import   Bring old chats in: --from claude|codex|web|hermes|all [--dir PATH]
-           (all is claude and codex; hermes is read on its own)
-           [--web PATH] [--since DATE] [--tools] [--map OLD=NEW] [--dry-run]
-           [--propose FILE | --accept FILE] [--tend [--profile NAME]
+  import   Bring old chats in: --from claude|codex|web|hermes|agy|all [--dir PATH]
+           (all is claude and codex; hermes and agy are read on their own;
+           --source is an alias for --from)
+           [--web PATH] [--agy-dir DIR] [--agy-subagents summary|skip|full]
+           [--since DATE] [--tools] [--map OLD=NEW]
+           [--dry-run] [--propose FILE | --accept FILE] [--tend [--profile NAME]
            [--max N] [--yes]]. --tend builds the summary nodes at once.
            --dir reads Claude Code chats from PATH, not ~/.claude/projects.
            --from hermes logs the Hermes chats now, with no queue: --hermes-profile
            NAME for one profile, --all (or neither) for all; it only reads state.db.
+           --from agy (or --source agy) logs Antigravity CLI transcripts under
+           ~/.gemini/antigravity-cli/brain (or AGY_BRAIN_DIR / --agy-dir).
   migrate  Move the old coppice steward log into pando/work [--from DIR].
   serve    Run a read-only MCP server named pando on stdin and stdout.
+           --lookup serves zoom and date only (the steward's live call).
+           --lookup-recall (with --lookup) adds recall to zoom and date.
+           --zoom-log FILE (with --lookup) appends one JSON line per call:
+           the tool, id, n, offset, size, branch and ok, never the text read.
   context  Print the view with a short note on the tools, as a chat's first
            turn gets it. It prints nothing when the store holds no message.
   hook     A Claude Code hook: reads the event on stdin. SessionStart prints the
@@ -131,16 +144,30 @@ Commands:
   close    Close a branch: NAME. Its messages stay and recall finds them; the
            view above no longer names it.
   flatten  Turn a store of the old shape into flat branches, once [--dry-run]:
-           a branch inside a branch (frontend/ui) becomes frontend.ui, moved
+           a branch inside a branch (payments/ui) becomes payments.ui, moved
            whole; children/ and branch.sessions go to <store>/attic-DATE/; a
            branch's folder comes from its one dir route. It prints the message
            counts before and after.
+  move     Move whole chats out of a store into another, never deleting:
+           --chat PATTERN (a chat id; * matches any run: agy:*)
+           [--first-user-starts WORDS]... (only chats whose first user
+           message starts with WORDS, after its speaker tag) --to STORE
+           [--from STORE] [--dry-run]. The dry run prints counts only: chats,
+           messages, by day and by role. The move copies the chats to STORE
+           (made if new; never work), writes the source's log without them
+           (later messages get new ids), keeps each built node over kept
+           messages that still lines up and leaves the rest pending, puts the
+           old main/, tree/ and view.json in <store>/attic-DATE-move/, and
+           adds the chats to the skip list. It refuses while the follow
+           service or a tend runs on the store.
   usage    Count what the hooks did: views given (and their mean bytes), saves
            (and the messages saved), and misses (and how many were a held store)
            [--since YYYY-MM-DD] [--json]. It reads <store>/hook-usage.jsonl only.
-  follow   Keep the store live: log new Claude Code and Hermes messages as they
-           come [--profile NAME] [--tend] [--interval SECONDS] [--once]
-           [--claude-dir DIR] [--hermes-profile NAME | --all]. It logs only: the
+  follow   Keep the store live: log new Claude Code, Hermes and agy messages as
+           they come [--profile NAME] [--tend] [--interval SECONDS] [--once]
+           [--claude-dir DIR] [--agy-dir DIR] [--agy-subagents summary|skip|full]
+           [--source NAME | --sources LIST]
+           [--hermes-profile NAME | --all]. It logs only: the
            summary nodes are built at night by the auto tend, so the local model
            loads once a day. --tend builds them as it goes, with the profile (flag
            or pando.profile). A model outage delays a node and never clips it.
@@ -157,9 +184,11 @@ type cliFlags struct {
 	size, k, max                                         int
 	redoLevel                                            int
 	asJSON, dry, tools, help, tend, yes, redo, hasLevel  bool
-	quiet                                                bool
+	quiet, lookup, lookupRecall                          bool
+	zoomLog                                              string
 	once, all                                            bool
-	hermesProfile, claudeDir                             string
+	hermesProfile, claudeDir, agyDir, agySubagents       string
+	sources                                              []string
 	trial                                                int
 	hasTrial, hasTrialStratified, showProfile            bool
 	report, pairs                                        string
@@ -168,6 +197,8 @@ type cliFlags struct {
 	hasWorkers                                           bool
 	interval                                             int
 	maps                                                 []string
+	to, chat                                             string
+	firstUser                                            []string
 	summ                                                 Summarizer
 	words                                                []string
 }
@@ -190,14 +221,26 @@ func Run(argv []string, env CLIEnv) int {
 	// Every summarizer this command builds gives up its claims on the card
 	// when the command ends, on an error too: a lease left held would make
 	// the next run queue behind it until its TTL ran out.
-	if build := env.NewSummarizer; build != nil {
+	if build := env.NewSummarizer; build != nil || env.NewSummarizerIn != nil {
+		buildIn := env.NewSummarizerIn
 		var built []Summarizer
-		env.NewSummarizer = func(profile string) (Summarizer, error) {
-			s, err := build(profile)
-			if err == nil {
-				built = append(built, s)
+		if build != nil {
+			env.NewSummarizer = func(profile string) (Summarizer, error) {
+				s, err := build(profile)
+				if err == nil {
+					built = append(built, s)
+				}
+				return s, err
 			}
-			return s, err
+		}
+		if buildIn != nil {
+			env.NewSummarizerIn = func(dataDir, profile string) (Summarizer, error) {
+				s, err := buildIn(dataDir, profile)
+				if err == nil {
+					built = append(built, s)
+				}
+				return s, err
+			}
 		}
 		defer func() {
 			for _, s := range built {
@@ -268,6 +311,15 @@ func Run(argv []string, env CLIEnv) int {
 			ok = need(&f.child)
 		case "--folder":
 			ok = need(&f.folder)
+		case "--to":
+			ok = need(&f.to)
+		case "--chat":
+			ok = need(&f.chat)
+		case "--first-user-starts":
+			var w string
+			if ok = need(&w); ok {
+				f.firstUser = append(f.firstUser, w)
+			}
 		case "--branch":
 			ok = need(&f.branch)
 		case "--session":
@@ -278,6 +330,15 @@ func Run(argv []string, env CLIEnv) int {
 			ok = need(&f.hermesProfile)
 		case "--claude-dir":
 			ok = need(&f.claudeDir)
+		case "--agy-dir":
+			ok = need(&f.agyDir)
+		case "--agy-subagents":
+			ok = need(&f.agySubagents)
+		case "--source", "--sources":
+			var s string
+			if ok = need(&s); ok {
+				f.sources = append(f.sources, s)
+			}
 		case "--interval":
 			var n int64
 			if n, ok = needInt(); ok {
@@ -358,6 +419,12 @@ func Run(argv []string, env CLIEnv) int {
 			ok = need(&f.mode)
 		case "--keep-pairs":
 			f.keepPairs = true
+		case "--lookup":
+			f.lookup = true
+		case "--lookup-recall":
+			f.lookupRecall = true
+		case "--zoom-log":
+			ok = need(&f.zoomLog)
 		case "--quiet", "-q":
 			f.quiet = true
 		case "--help", "-h":
@@ -381,13 +448,39 @@ func Run(argv []string, env CLIEnv) int {
 	}
 	verb, args := f.words[0], f.words[1:]
 	arity := map[string][2]int{"stores": {0, 0}, "status": {0, 0}, "log": {0, 0}, "zoom": {2, 2}, "date": {1, 1},
-		"view": {0, 0}, "recall": {1, 1}, "append": {1, -1}, "tend": {0, 0}, "import": {0, 0}, "migrate": {0, 0}, "serve": {0, 0}, "hook": {0, 0}, "follow": {0, 0}, "profile": {0, 1}, "context": {0, 0}, "branches": {0, 0}, "branch": {1, 1}, "close": {1, 1}, "flatten": {0, 0}, "usage": {0, 0}, "pending": {0, 0}}
+		"view": {0, 0}, "recall": {1, 1}, "append": {1, -1}, "tend": {0, 0}, "import": {0, 0}, "migrate": {0, 0}, "serve": {0, 0}, "hook": {0, 0}, "follow": {0, 0}, "profile": {0, 1}, "context": {0, 0}, "branches": {0, 0}, "branch": {1, 1}, "close": {1, 1}, "flatten": {0, 0}, "usage": {0, 0}, "pending": {0, 0}, "move": {0, 0}}
 	ar, known := arity[verb]
 	if !known {
 		return usageErr(env, "No such command '%s'.", verb)
 	}
 	if len(args) < ar[0] || (ar[1] >= 0 && len(args) > ar[1]) {
 		return usageErr(env, "daisugi pando %s takes %d argument(s).", verb, ar[0])
+	}
+	if f.agyDir != "" && verb != "follow" && verb != "import" {
+		return usageErr(env, "--agy-dir goes with follow or import")
+	}
+	if f.agySubagents != "" {
+		if verb != "follow" && verb != "import" {
+			return usageErr(env, "--agy-subagents goes with follow or import")
+		}
+		norm, err := NormalizeAgySubagentMode(f.agySubagents)
+		if err != nil {
+			return usageErr(env, "%v", err)
+		}
+		f.agySubagents = norm
+	}
+	if len(f.sources) > 0 && verb != "follow" && verb != "import" {
+		return usageErr(env, "--source goes with follow or import")
+	}
+	if verb == "import" && len(f.sources) > 0 {
+		if len(f.sources) > 1 || strings.Contains(f.sources[0], ",") {
+			return usageErr(env, "import --source takes one source name")
+		}
+		src := strings.TrimSpace(f.sources[0])
+		if f.from != "" && f.from != src {
+			return usageErr(env, "--from %s and --source %s disagree", f.from, src)
+		}
+		f.from = src
 	}
 	if f.all && (verb != "follow" && !(verb == "import" && f.from == "hermes")) {
 		return usageErr(env, "--all goes with follow or import --from hermes")
@@ -420,6 +513,15 @@ func Run(argv []string, env CLIEnv) int {
 	if why := trialFlagsErr(verb, f); why != "" {
 		return usageErr(env, "%s", why)
 	}
+	if f.lookup && verb != "serve" {
+		return usageErr(env, "--lookup goes with serve")
+	}
+	if f.lookupRecall && (verb != "serve" || !f.lookup) {
+		return usageErr(env, "--lookup-recall goes with serve --lookup")
+	}
+	if f.zoomLog != "" && (verb != "serve" || !f.lookup) {
+		return usageErr(env, "--zoom-log goes with serve --lookup")
+	}
 	if f.redo && verb != "tend" {
 		return usageErr(env, "--redo-clipped goes with tend")
 	}
@@ -431,6 +533,12 @@ func Run(argv []string, env CLIEnv) int {
 	}
 	if f.folder != "" && verb != "branch" {
 		return usageErr(env, "--folder goes with branch")
+	}
+	if f.to != "" && verb != "move" {
+		return usageErr(env, "--to goes with move")
+	}
+	if (f.chat != "" || len(f.firstUser) > 0) && verb != "move" {
+		return usageErr(env, "--chat and --first-user-starts go with move")
 	}
 	if f.branch != "" && verb != "import" {
 		if _, err := ParseBranch(f.branch); err != nil {
@@ -484,7 +592,7 @@ func Run(argv []string, env CLIEnv) int {
 		// A process in a branch reads its branch and below, and writes
 		// nothing by hand: its hooks and the follow service log it.
 		switch verb {
-		case "stores", "migrate", "append", "tend", "import", "follow", "profile", "close", "branch", "flatten", "pending":
+		case "stores", "migrate", "append", "tend", "import", "follow", "profile", "close", "branch", "flatten", "pending", "move":
 			fmt.Fprintln(env.Err, markedRefusal(branchMark, verb))
 			return 1
 		}
@@ -498,6 +606,9 @@ func Run(argv []string, env CLIEnv) int {
 	}
 	if verb == "flatten" {
 		return cliFlatten(env, dir, f)
+	}
+	if verb == "move" {
+		return cliMove(env, data, f)
 	}
 	if verb != "migrate" && verb != "append" && verb != "import" && verb != "follow" && verb != "close" && verb != "branch" {
 		if st, err := os.Stat(dir); err != nil || !st.IsDir() {
@@ -529,7 +640,7 @@ func Run(argv []string, env CLIEnv) int {
 			return cliTrial(env, data, dir, f)
 		}
 		if f.redo || f.hasLevel {
-			return cliRedo(env, dir, f)
+			return cliRedo(env, data, dir, f)
 		}
 		return cliTend(env, data, dir, f)
 	case "import":
@@ -543,6 +654,9 @@ func Run(argv []string, env CLIEnv) int {
 		}
 		if f.from == "hermes" {
 			return cliImportHermes(env, dir, f)
+		}
+		if f.from == SrcAgy {
+			return cliImportAgy(env, dir, f)
 		}
 		return cliImport(env, data, dir, f)
 	case "follow":
@@ -580,7 +694,16 @@ func Run(argv []string, env CLIEnv) int {
 		return 0
 	}
 	if verb == "serve" {
-		sc.Dir = root
+		sc.Dir, sc.Branch, sc.Lookup, sc.LookupRecall = root, f.scopeBranch, f.lookup, f.lookupRecall
+		if f.zoomLog != "" {
+			lf, err := os.OpenFile(f.zoomLog, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o600)
+			if err != nil {
+				fmt.Fprintln(env.Err, err)
+				return 1
+			}
+			defer lf.Close()
+			sc.ZoomLog = lf
+		}
 		if err := ServeScope(context.Background(), sc, env.Stdin, env.Out); err != nil {
 			fmt.Fprintln(env.Err, err)
 			return 1
@@ -782,7 +905,16 @@ func cliAppend(env CLIEnv, dir string, f cliFlags, args []string) int {
 	if strings.TrimSpace(text) == "" {
 		return usageErr(env, "append needs some text")
 	}
-	c, err := Open(context.Background(), Config{Dir: dir, Now: env.Now})
+	targetDir := dir
+	if f.branch != "" {
+		bdir, err := ExistingBranch(dir, f.branch)
+		if err != nil {
+			fmt.Fprintln(env.Err, err)
+			return 1
+		}
+		targetDir = bdir
+	}
+	c, err := Open(context.Background(), Config{Dir: targetDir, Now: env.Now})
 	if err != nil {
 		fmt.Fprintln(env.Err, err)
 		return 1
@@ -873,11 +1005,16 @@ func cliTend(env CLIEnv, data, dir string, f cliFlags) int {
 		fmt.Fprint(env.Err, why)
 		return 1
 	}
-	if env.NewSummarizer == nil {
+	if env.NewSummarizerIn == nil && env.NewSummarizer == nil {
 		fmt.Fprintln(env.Err, "no model is set up for tend")
 		return 1
 	}
-	s, err := env.NewSummarizer(f.profile)
+	var s Summarizer
+	if env.NewSummarizerIn != nil {
+		s, err = env.NewSummarizerIn(data, f.profile)
+	} else {
+		s, err = env.NewSummarizer(f.profile)
+	}
 	if err != nil {
 		fmt.Fprintln(env.Err, err)
 		return 1
@@ -889,7 +1026,12 @@ func cliTend(env CLIEnv, data, dir string, f cliFlags) int {
 	if f.workers > 1 {
 		return cliTendWorkers(env, dir, f, s)
 	}
-	c, err := Open(context.Background(), Config{Dir: dir, Now: env.Now})
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
+	if lease, lerr := AcquireWriterLease(dir, "pando tend"); lerr == nil {
+		defer lease.Close()
+	}
+	c, err := Open(ctx, Config{Dir: dir, Now: env.Now})
 	if err != nil {
 		fmt.Fprintln(env.Err, err)
 		return 1
@@ -901,15 +1043,19 @@ func cliTend(env CLIEnv, data, dir string, f cliFlags) int {
 	capCalls(s, f.max)
 	run := &tendRun{stopOnClips: true}
 	run.progressFor(env, f)
-	err = tendCalls(context.Background(), c, s, f.max, run)
+	err = tendCalls(ctx, c, s, f.max, run)
 	if err == nil && (f.max == 0 || run.spent < f.max) {
 		rest := 0
 		if f.max > 0 {
 			rest = f.max - run.spent
 		}
-		err = tendBranches(context.Background(), dir, s, rest, env.Now, run)
+		err = tendBranches(ctx, dir, s, rest, env.Now, run)
 	}
-	return finishTend(env, run, c.Pending(), err, "")
+	rem, perr := pendingAll(dir)
+	if perr != nil {
+		rem = c.Pending()
+	}
+	return finishTend(env, run, rem, err, "")
 }
 
 // ClippedWhy is the one line tend says when some nodes fell back to a
@@ -943,7 +1089,7 @@ func finishTend(env CLIEnv, run *tendRun, pending int, err error, after string) 
 // nodes that hold a clipped fallback and the nodes above them, and the nodes
 // at level N and above, with the same budget and the same refusal of a paid
 // run as tend. The refusal counts the model calls the plan can make.
-func cliRedo(env CLIEnv, dir string, f cliFlags) int {
+func cliRedo(env CLIEnv, data, dir string, f cliFlags) int {
 	set := RedoSet{Clipped: f.redo, FromLevel: f.redoLevel, HasLevel: f.hasLevel}
 	subs := append([]SubStore{{Dir: dir}}, SubStores(dir)...)
 	total, calls := 0, 0
@@ -981,17 +1127,30 @@ func cliRedo(env CLIEnv, dir string, f cliFlags) int {
 		fmt.Fprint(env.Err, why)
 		return 1
 	}
-	if env.NewSummarizer == nil {
+	if env.NewSummarizerIn == nil && env.NewSummarizer == nil {
 		fmt.Fprintln(env.Err, "no model is set up for tend")
 		return 1
 	}
-	s, err := env.NewSummarizer(f.profile)
+	var (
+		s   Summarizer
+		err error
+	)
+	if env.NewSummarizerIn != nil {
+		s, err = env.NewSummarizerIn(data, f.profile)
+	} else {
+		s, err = env.NewSummarizer(f.profile)
+	}
 	if err != nil {
 		fmt.Fprintln(env.Err, err)
 		return 1
 	}
 	applyStoreMode(s, dir, f.mode)
-	c, err := Open(context.Background(), Config{Dir: dir, Now: env.Now})
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
+	if lease, lerr := AcquireWriterLease(dir, "pando tend"); lerr == nil {
+		defer lease.Close()
+	}
+	c, err := Open(ctx, Config{Dir: dir, Now: env.Now})
 	if err != nil {
 		fmt.Fprintln(env.Err, err)
 		return 1
@@ -1003,7 +1162,6 @@ func cliRedo(env CLIEnv, dir string, f cliFlags) int {
 	capCalls(s, f.max)
 	run := &tendRun{stopOnClips: true, model: f.profile}
 	run.progressFor(env, f)
-	ctx := context.Background()
 	err = redoCalls(ctx, c, s, set, f.max, run)
 	if err == nil && (f.max == 0 || run.spent < f.max) {
 		rest := 0
@@ -1076,7 +1234,7 @@ func cliImport(env CLIEnv, data, dir string, f cliFlags) int {
 		from = "all"
 	}
 	if from != "claude" && from != "codex" && from != "web" && from != "all" {
-		return usageErr(env, "--from needs claude, codex, web or all, not %q", from)
+		return usageErr(env, "--from needs claude, codex, web, hermes, agy or all, not %q", from)
 	}
 	maps, ok := parseMaps(env, f.maps)
 	if !ok {

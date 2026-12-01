@@ -247,3 +247,28 @@ func TestUsageGoesToTheLogAndTheTextDoesNot(t *testing.T) {
 		t.Fatalf("mode %o", fi.Mode().Perm())
 	}
 }
+
+func TestQuestionFramePlacesCompactorMarkerAtByteZero(t *testing.T) {
+	for _, limit := range []int{0, 1, 16, 64, 128, 512, 1024, 4096} {
+		frame := questionFrame(limit)
+		if !strings.HasPrefix(frame, CompactorMarker) {
+			t.Fatalf("limit %d: questionFrame does not start with CompactorMarker: %q", limit, frame)
+		}
+		if !strings.Contains(frame[:len(CompactorMarker)], CompactorMarker) {
+			t.Fatalf("limit %d: CompactorMarker lost under prefix truncation", limit)
+		}
+	}
+	sc := &scriptedCall{answers: []string{"ok"}}
+	m := &ModelSummarizer{Call: sc.call}
+	if _, err := m.Compress(ctx, Message{Text: "hello"}, 512); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := m.Merge(ctx, NodeID{1, 0}, "left", "right", 512); err != nil {
+		t.Fatal(err)
+	}
+	for i, p := range sc.prompts {
+		if !strings.HasPrefix(p, CompactorMarker) {
+			t.Fatalf("prompt %d does not start with CompactorMarker: %q", i, p)
+		}
+	}
+}

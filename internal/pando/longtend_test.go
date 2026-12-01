@@ -130,7 +130,7 @@ func TestTendLongSaysWhenAnotherWriterKeptAStore(t *testing.T) {
 	}
 }
 
-// waitingSummarizer has a gate that waits; it never opens.
+// waitingSummarizer has an admission that waits; it never admits.
 type waitingSummarizer struct {
 	fakeSummarizer
 	waited time.Duration
