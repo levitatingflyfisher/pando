@@ -1287,6 +1287,7 @@ func ingestHTTPBatchAtomic(
 		Rejected:          make(map[string]string, len(rm.Rejected)),
 		Summaries:         make(map[string]SummaryNode),
 		RejectedSummaries: make(map[string]string),
+		Policy:            rm.Policy,
 	}
 	for k, v := range rm.Delivered {
 		scratch.Delivered[k] = v

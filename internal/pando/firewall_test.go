@@ -24,7 +24,7 @@ func TestRepoProjectFirewall(t *testing.T) {
 	forbidden := []string{
 		"/home/" + "office",
 		"trel" + "lis",
-		"open" + "hearth",
+		"open" + "hea" + "rth",
 		"gl" + "ean",
 		"lan" + "tern",
 		"omar" + "chy",
@@ -36,6 +36,14 @@ func TestRepoProjectFirewall(t *testing.T) {
 		"100.93." + "154.31",
 		"co-authored-" + "by:",
 		"anti" + "gravity",
+		"sto" + "ve",
+		"hea" + "rth",
+		"hea" + "rthdrop",
+		"oh" + "c2",
+		"oh_" + "courier",
+		"hea" + "rthkey",
+		"media" + "vault",
+		"domo" + "voi",
 	}
 
 	var scanned int

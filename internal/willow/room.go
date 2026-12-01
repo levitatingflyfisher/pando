@@ -988,6 +988,7 @@ type WillowRoom struct {
 	Rejected          map[string]string
 	Summaries         map[string]SummaryNode
 	RejectedSummaries map[string]string
+	Policy            *CapabilityPolicy
 }
 
 // NewWillowRoom constructs an empty verified replica for roomID.
@@ -1090,6 +1091,14 @@ func (r *WillowRoom) IngestEvent(ev RoomEvent) bool {
 	for _, parent := range ev.Parents {
 		if _, ok := r.Delivered[parent]; !ok {
 			r.Quarantine[ev.EventID] = ev
+			return false
+		}
+	}
+
+	if r.Policy != nil {
+		if err := r.Policy.VerifyRoomEvent(ev); err != nil {
+			r.Rejected[ev.EventID] = fmt.Sprintf("meadowcap unauthorized: %v", err)
+			r.rejectDependents(ev.EventID)
 			return false
 		}
 	}
